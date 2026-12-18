@@ -33,6 +33,7 @@ Idee und Freigabe: Hausi 18.12.
    `premium` | `vip`, Elemente mit `data-only="…"`, Liste erlaubt) und springt zum Bereich `#detalles` mit drei Reitern;
    darunter der Block „Qué incluye …“ des gewählten Plans (CORE, CORE + Hipopresivos – neu – oder 1:1) mit eigenem
    Kauf-Button (`data-buy`). Standard beim Laden: CORE.
+4b. **Quiz-Einstieg im Hero** (18.12., Wunsch Hausi): Rechner = Zeile „¿No sabes cuál elegir? Te ayudo en 3 preguntas“ mit den drei Antworten von Frage 1 als Knöpfe (Klick beantwortet Frage 1 und springt zur Quiz-Karte bei Frage 2); Handy = ein Knopf „¿No sabes cuál elegir? 3 preguntas ↓“. Ereignis `/quiz-desde-arriba`.
 5. Danach unverändert: „Esto es para ti si…“, Methode, Resultados, Sobre Cami, FAQ, Schluss.
 
 Direktlinks: `?plan=core|premium|vip` markiert die Kachel und stellt die Details auf diesen Plan (für ManyChat-Antworten,

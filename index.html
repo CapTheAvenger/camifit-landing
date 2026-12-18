@@ -462,6 +462,15 @@ footer a:hover{text-decoration:underline}
 @media (max-width:860px){.hero-s .avatar{width:44px;height:44px;flex-basis:44px}}
 @media (min-width:1000px){.hero-s .wrap > div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"k k" "h l" "h p";column-gap:48px;align-items:end}.hero-s .kicker{grid-area:k}.hero-s h1{grid-area:h;margin-bottom:0}.hero-s .lead{grid-area:l;margin:0 0 10px}.hero-s .proof{grid-area:p}.hero-s .wrap{padding-block:22px 6px}.price-sec .wrap{padding-top:14px}}
 .hero-s{overflow:visible;overflow-x:clip;z-index:0}html,body{overflow-x:clip}.hero-s + .price-sec{overflow:visible;position:relative;z-index:1}.hero-s + .price-sec .wrap{position:relative;z-index:2}
+.qteaser{margin-top:14px}
+.qt-h{margin:0 0 10px;font-size:.98rem;color:var(--ink-2)}
+.qt-h b{color:var(--ink)}
+.qt-opts{display:flex;flex-wrap:wrap;gap:8px}
+.qt-opts button{border:1.5px solid var(--clay);background:var(--surface);color:var(--ink);font:inherit;font-size:.92rem;font-weight:500;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+@media (hover:hover){.qt-opts button:hover{background:var(--clay);color:#2B2522}}
+.qt-go{display:none}
+@media (max-width:999px){.qt-h,.qt-opts{display:none}.qteaser{margin-top:10px}.qt-go{display:inline-flex;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:.9rem;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:44px}}
+@media (min-width:1000px){.hero-s .wrap > div{grid-template-areas:"k k" "h l" "t p";row-gap:0}.hero-s .proof{grid-area:p;align-self:start;margin-top:8px}.hero-s .qteaser{grid-area:t;margin-top:16px}.qt-opts{flex-wrap:nowrap}}
 .tjump{display:none}
 @media (max-width:760px){.tjump{display:flex;gap:6px;margin:0 0 2px}.tjump button{flex:1 1 0;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:.78rem;line-height:1.2;padding:8px 4px;border-radius:12px;cursor:pointer;min-height:44px}.tjump button b{display:block;color:var(--ink);font-size:.92rem}}
 .pf-links{margin:0;font-size:.92rem;line-height:2}
@@ -623,6 +632,11 @@ window.CAMI_CONFIG = {
         <span><strong>+1200 mamás</strong> en todo el mundo</span>
         <span><strong>7 años</strong> de experiencia</span>
         <span id="heroCupos" hidden></span>
+      </div>
+      <div class="qteaser" id="qteaser" hidden>
+        <p class="qt-h"><b>¿No sabes cuál elegir?</b> Te ayudo en 3 preguntas. ¿Qué quieres cambiar?</p>
+        <div class="qt-opts"><button type="button" data-q1="0"><span aria-hidden="true">🎯</span> Mi abdomen</button><button type="button" data-q1="1"><span aria-hidden="true">✨</span> Moverme y tener energía</button><button type="button" data-q1="2"><span aria-hidden="true">🤍</span> Todo a la vez</button></div>
+        <button class="qt-go" type="button">¿No sabes cuál elegir? 3 preguntas ↓</button>
       </div>
     </div>
   </div>
@@ -1295,7 +1309,17 @@ window.CAMI_CONFIG = {
     try{ tiers.scrollLeft=0; }catch(e){} syncDots();
     if(scroll!==false)setTimeout(function(){ document.getElementById('precios').scrollIntoView({behavior:'smooth',block:'start'}); },80);
   }
-  if(quizAvailable){ quizSec.hidden=false; qReset(); qRender(false); }
+  if(quizAvailable){ quizSec.hidden=false; qReset(); qRender(false);
+    // Einstieg oben im Hero (18.12.): Antwort auf Frage 1 direkt antippen → Quiz springt zu Frage 2; am Handy nur ein Sprung-Knopf
+    var qt=document.getElementById('qteaser');
+    if(qt){ qt.hidden=false;
+      function toQuiz(){ quizSec.scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(function(){ try{ qTitle.focus({preventScroll:true}); }catch(e){} },400); }
+      qt.querySelectorAll('[data-q1]').forEach(function(b){ b.addEventListener('click',function(){
+        track('/quiz-desde-arriba',true); qReset(); qRender(false);
+        var o=qBody.querySelectorAll('.qopt')[+b.getAttribute('data-q1')]; if(o)o.click(); toQuiz(); }); });
+      var go=qt.querySelector('.qt-go'); go&&go.addEventListener('click',function(){ track('/quiz-desde-arriba',true); toQuiz(); });
+    }
+  }
   // Direktlink, z. B. aus ManyChat: ?plan=core | premium | vip → passende Kachel markiert und Details auf diesem Plan
   var pm=/[?&]plan=(core|standard|premium|vip)(&|$)/.exec(location.search);
   if(pm){ var pt=pm[1]==='core'?'standard':pm[1]; showDet(pt,false); recommend(pt,false); }
