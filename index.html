@@ -180,7 +180,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .quiz h2{font-family:var(--display);font-weight:400;font-size:1.55rem;line-height:1.12;margin:0 0 18px;color:var(--cocoa)}
 .quiz .qopts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
 .quiz .qopt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:var(--radius-s);background:var(--surface-2);color:var(--ink);font:inherit;font-size:.98rem;line-height:1.35;cursor:pointer;transition:border-color .15s ease,background .15s ease}
-.quiz .qopt:hover,.quiz .qopt:focus-visible{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 12%,var(--surface-2))}
+.quiz .qopt:focus-visible{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 12%,var(--surface-2))}
+@media (hover:hover){.quiz .qopt:hover{border-color:var(--clay);background:color-mix(in srgb,var(--clay) 12%,var(--surface-2))}}
 .quiz .qopt .qi{flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:color-mix(in srgb,var(--clay) 22%,var(--surface));display:grid;place-items:center;font-size:1.05rem;font-weight:600;color:var(--clay-deep)}
 .quiz .qback{margin-top:14px;border:0;background:transparent;color:var(--ink-2);font:inherit;font-size:.88rem;cursor:pointer;padding:6px 0}
 .quiz .qres{text-align:left}
@@ -192,11 +193,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .quiz .qalt button{border:0;background:transparent;color:var(--ink-2);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .quiz .qnote{margin:12px 0 0;font-size:.8rem;color:var(--ink-2);line-height:1.45}
 @media (max-width:560px){
-  .quiz{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;width:100%;border-radius:22px 22px 0 0;max-height:94vh;overflow:auto}
-  .quiz .qin{padding:20px 18px calc(18px + env(safe-area-inset-bottom,0px))}
+  .quiz .qin{padding:20px 18px 18px}
 }
 /* Seitenvarianten (Hausi 05.11.): data-variant="vip" (Standard, 1:1 im Fokus) oder "core" (Comunidad im Fokus); Elemente mit data-only gelten nur für eine Variante */
-body[data-variant="vip"] [data-only="core"],body[data-variant="core"] [data-only="vip"]{display:none!important}
+body[data-variant="core"] [data-only]:not([data-only~="core"]),body[data-variant="premium"] [data-only]:not([data-only~="premium"]),body[data-variant="vip"] [data-only]:not([data-only~="vip"]){display:none!important}
 /* Hero ohne Video (Video offline seit 05.11., nennt noch 347 $/3 Monate): Foto + Kurzkarte „Así funciona" */
 .hero-img{aspect-ratio:16/10}
 .hero-img img{object-position:left center}
@@ -412,6 +412,65 @@ footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;justify-content:spac
 footer a{color:inherit;text-decoration:none;margin-left:18px;white-space:nowrap;display:inline-block}
 footer a:hover{text-decoration:underline}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+/* ---- Umbau 18.12.: Kaufkacheln oben, Quiz darunter, Details per Reiter ---- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.hero-s .wrap{grid-template-columns:1.25fr 1fr;padding-block:clamp(26px,4vw,56px) clamp(18px,3vw,36px)}
+.hero-s h1{font-size:clamp(2rem,4.2vw,3.3rem)}
+.hero-s .lead{margin-bottom:14px}
+.hero-s .proof{margin-bottom:0}
+@media (max-width:860px){.hero-s .vcol{display:none}.hero-s .wrap{grid-template-columns:1fr;padding-block:18px 4px}.hero-s .proof{font-size:.88rem;gap:4px 16px}.hero-s .kicker{font-size:.95rem;margin-bottom:8px}.hero-s h1{margin-bottom:12px}.hero-s .lead{font-size:1rem}}
+.price-sec .wrap{padding-block:22px clamp(28px,4vw,48px)}
+.price-sec .tiers{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;padding-top:16px}
+.tier .feat{list-style:none;margin:6px 0 4px;padding:0;display:grid;gap:7px}
+.tier .feat li span{min-width:0}
+.tier .btn{width:100%;justify-content:center;margin-top:auto}
+.tier .how{font-size:.8rem;line-height:1.4;color:var(--ink-2);margin:2px 0 0;text-align:center}
+.tier .how b{color:var(--ink)}
+.det-btn,.lnk{border:0;background:transparent;font:inherit;font-weight:600;color:var(--clay-deep);cursor:pointer;padding:8px 0;min-height:40px;text-decoration:underline;text-underline-offset:3px}
+.inc .lnk{color:inherit;padding:0;min-height:0}
+.det-btn::after{content:" ↓"}
+.tdots{display:none}
+.price-foot{max-width:720px;margin:18px auto 0;display:grid;gap:8px;text-align:center}
+.pf-line{font-size:.86rem;margin:0}
+@media (max-width:760px){
+  .price-sec .tiers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px)));padding:16px max(16px,env(safe-area-inset-left,0px)) 6px;scrollbar-width:none}
+  .price-sec .tiers::-webkit-scrollbar{display:none}
+  .price-sec .tier{flex:0 0 84%;scroll-snap-align:center;padding:24px 18px 10px}
+  .price-sec .tiers{align-items:flex-start}
+  .price-sec .tier .btn{margin-top:8px}
+  .tdots{display:flex;justify-content:center;gap:6px;margin-top:8px}
+  .tdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+  .tdots i.on{background:var(--clay)}
+}
+.quiz-sec{background:var(--bg-2)}
+.quiz-sec .wrap{padding-block:clamp(32px,5vw,56px);display:grid;gap:16px}
+.quiz{display:block;width:min(620px,100%);margin:0 auto;background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:var(--shadow);overflow:hidden;font-family:var(--body)}
+.quiz-sec .alt-hint{text-align:center}
+.quiz .qres .qacts{display:grid;gap:10px;margin-top:6px}
+.quiz .qres .qalt2{margin:12px 0 0;font-size:.9rem;color:var(--ink-2)}
+.det-sec{background:var(--moss);color:var(--moss-ink);scroll-margin-top:84px}
+.det-sec .wrap{padding-block:clamp(36px,5vw,64px) 0;display:grid;gap:16px}
+.det-sec h2{color:var(--moss-ink)}
+.det-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.det-tabs button{flex:0 1 auto;border:1.5px solid color-mix(in srgb,var(--moss-ink) 45%,transparent);background:transparent;color:var(--moss-ink);font:inherit;font-weight:600;font-size:.95rem;padding:10px 16px;border-radius:999px;cursor:pointer;min-height:44px}
+.det-tabs button[aria-pressed="true"]{background:var(--clay);border-color:var(--clay);color:#2B2522}
+.hero-s .wrap{grid-template-columns:1fr}
+.hero-s h1{font-size:clamp(2rem,3.6vw,2.9rem);max-width:22ch}
+.hero-s .lead{max-width:62ch}
+.hero-s .kicker{display:flex;align-items:center;gap:12px}
+.hero-s .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:0 0 56px;border:2px solid var(--clay);background:var(--bg-2)}
+@media (max-width:860px){.hero-s .avatar{width:44px;height:44px;flex-basis:44px}}
+@media (min-width:1000px){.hero-s .wrap > div{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"k k" "h l" "h p";column-gap:48px;align-items:end}.hero-s .kicker{grid-area:k}.hero-s h1{grid-area:h;margin-bottom:0}.hero-s .lead{grid-area:l;margin:0 0 10px}.hero-s .proof{grid-area:p}.hero-s .wrap{padding-block:22px 6px}.price-sec .wrap{padding-top:14px}}
+.hero-s{overflow:visible;overflow-x:clip;z-index:0}html,body{overflow-x:clip}.hero-s + .price-sec{overflow:visible;position:relative;z-index:1}.hero-s + .price-sec .wrap{position:relative;z-index:2}
+.tjump{display:none}
+@media (max-width:760px){.tjump{display:flex;gap:6px;margin:0 0 2px}.tjump button{flex:1 1 0;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);font:inherit;font-size:.78rem;line-height:1.2;padding:8px 4px;border-radius:12px;cursor:pointer;min-height:44px}.tjump button b{display:block;color:var(--ink);font-size:.92rem}}
+.pf-links{margin:0;font-size:.92rem;line-height:2}
+.pf-links a{color:var(--clay-deep);font-weight:600;text-underline-offset:3px}
+.hipo-note{font-size:.85rem;margin-top:18px;color:color-mix(in srgb,var(--moss-ink) 70%,transparent)}
+.quiz-sec .alt-hint{text-align:center;margin:0}
+.quiz .qres .qlead{margin:0 0 12px;font-size:1rem;line-height:1.5}
+.det-sec + .inc-sec .wrap.pad,.det-sec ~ .inc-sec .wrap.pad{padding-top:28px}
+
 </style>
 
 <!-- ============================================================
@@ -435,7 +494,7 @@ window.CAMI_CONFIG = {
   premiumUrl:   "https://www.skool.com/momlifecamila/plans?tier=premium",   // CORE + Hipopresivos = Skool Premium (44/mes o 440/año)
   comunidadUrl: "https://www.skool.com/momlifecamila/plans?tier=standard",  // Comunidad CORE = Skool Estándar (29/mes o 290/año)
   citaUrl:      "",  // Cita de evaluación: seit 05.11. nicht mehr in Skool. Leer = Kachel ausgeblendet. Später: Stripe-Zahlungslink (29 $) hier eintragen → Kachel erscheint wieder.
-  guiaCompra: true,  // true = beim Klick auf „Empezar“/„Unirme“ erscheint erst ein kurzer Wegweiser (nachgebaute Skool-Tableiste mit markierter Stufe + 3 Schritte), dann der Absprung zu Skool. Grund: Skool wählt die Stufe ohne Konto nicht vor. false = direkt zu Skool.
+  guiaCompra: false,  // true = beim Klick auf „Empezar“/„Unirme“ erscheint erst ein kurzer Wegweiser (nachgebaute Skool-Tableiste mit markierter Stufe + 3 Schritte), dann der Absprung zu Skool. Grund: Skool wählt die Stufe ohne Konto nicht vor. false = direkt zu Skool. Seit 18.12. false: Kacheln stehen oben, unter jedem Button steht in einer Zeile, welche Pestaña in Skool anzutippen ist (Wegweiser verlor die Hälfte: 33 geöffnet → 17 Klicks, 01.–17.12.).
   precios: { standard: 29, premium: 44, vip: 129 },   // Monatspreise (USD) – müssen mit Skool übereinstimmen. Jahrespreis = 10 × Monat (wird gerechnet).
   whatsappUrl:  "https://wa.me/4917623749515?text=Hola%20Cami%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%201%3A1.",  // wa.me = offizieller WhatsApp-Link ohne Drittanbieter; Text ist vorbelegt
   instagramUrl: "https://www.instagram.com/momlifecamila/",
@@ -451,9 +510,9 @@ window.CAMI_CONFIG = {
   listaEsperaMes: "enero",   // Monat, der auf der Warteliste genannt wird
   bonoActivo: false,         // Launch-Bonus (ein Monat CORE gratis nach dem Programm) – seit 05.11. ohne Sinn, weil CORE im 1:1 enthalten ist und alles monatlich läuft
   bonoHasta: "", bonoHoras: 0, bonoTexto: "",
-  // Quiz beim Einstieg (Hausi 05.11.): 3 Fragen (Frage 2 hängt von Frage 1 ab), Ergebnis = empfohlene Kachel, die dann oben steht.
-  // activo:false = nie von selbst (?quiz=1 erzwingt es trotzdem); ?quiz=0 unterdrückt es. Erscheint je Browser-Sitzung/Tab nur einmal (sessionStorage).
-  quiz: { activo: true, retrasoMs: 600 },   // live seit 05.11., 16:00 (Freigabe Hausi)
+  // Quiz (seit 18.12. kein Pop-up mehr): steht als Karte direkt unter den drei Kaufkacheln. 3 Fragen (Bedarf, Begleitung, Budget),
+  // Ergebnis markiert die passende Kachel und bietet Kaufen / Details. activo:false = Quiz-Bereich ausgeblendet.
+  quiz: { activo: true },
   // Black-Friday-Kampagne (Hausi 30.10., umgeplant 05.11. auf das neue Modell; Mechanik siehe README „Black Friday"). activo:false = nichts davon sichtbar.
   // Ab „desde" (Singles' Day) erscheint ein Herz-Störer mit Countdown bis „inicio" (Black Friday, 18:00 deutsche Zeit), ohne Preis.
   // Dann „horas“ Stunden lang (seit 26.11.: 48 h) drei Aktionspreise (Monat; Jahr = 10 × Monat), ohne Stückzahl-Grenze. Skool-Bestandsregel: wer in der Zeit
@@ -461,7 +520,7 @@ window.CAMI_CONFIG = {
   // Die Preise in Skool stellen zwei terminierte Aufgaben über Hausis Laptop um – die Seite zeigt nur an, und zwar erst, wenn
   // bf.json neben der Seite bestätigt, dass Skool wirklich auf den Aktionspreisen steht (fail-safe).
   bf: {
-    activo: true,
+    activo: false,   // Aktion vorbei (29.11.); Mechanik bleibt für die nächste Aktion
     desde:  "2026-11-11T00:00:00+01:00",
     inicio: "2026-11-26T18:00:00+01:00",   // vorgezogen (Hausi 26.11.): Start Do 26.11. 18:00, Ende wie geplant Sa 28.11. 18:00
     horas: 60,   // verlängert (Hausi 28.11.): Ende So 29.11. 00:00 Kolumbien = 06:00 Berlin
@@ -534,7 +593,7 @@ window.CAMI_CONFIG = {
 })();
 </script>
 </head>
-<body data-variant="vip">
+<body data-variant="core">
 
 <header class="top">
   <div class="wrap">
@@ -552,36 +611,163 @@ window.CAMI_CONFIG = {
 
 <main id="top">
 
-<section class="hero">
+<section class="hero hero-s">
   <svg class="blob blob-a" viewBox="0 0 520 520" aria-hidden="true"><path fill="#D4936A" opacity=".55" d="M261 32c58-4 112 26 150 70s57 101 41 151-70 86-115 110-82 42-128 37-92-33-128-74S17 232 31 183s60-83 104-109 68-38 126-42z"/><path fill="#7D6A5C" opacity=".28" d="M330 120c40 10 72 45 84 86s4 88-22 118-70 44-110 44-82-18-108-50-40-76-32-116 40-72 78-86 70-6 110 4z"/></svg>
   <svg class="blob blob-b" viewBox="0 0 300 300" aria-hidden="true"><path fill="#7D6A5C" opacity=".35" d="M150 20c45 0 90 25 115 65s25 95 5 135-70 60-120 60-95-20-120-60S5 130 25 90s80-70 125-70z"/></svg>
   <div class="wrap">
     <div>
-      <p class="kicker">¿Te quedó una barriguita después del parto?</p>
+      <p class="kicker"><img class="avatar" src="assets/camila-avatar.jpg" width="56" height="56" alt="Camila Haushalter"><span>¿Te quedó una barriguita después del parto?</span></p>
       <h1>La vida no vuelve a la normalidad. Tu cuerpo sí.</h1>
+      <p class="lead">Recupera tu abdomen, tu fuerza y tu energía desde casa, en el orden correcto. Elige tu plan aquí abajo: mes a mes y cancelas cuando quieras.</p>
       <div class="proof">
         <span><strong>+1200 mamás</strong> en todo el mundo</span>
         <span><strong>7 años</strong> de experiencia</span>
         <span id="heroCupos" hidden></span>
       </div>
-      <p class="lead">Abdomen que no baja, dolor de espalda, inflamación, escapes de orina: es muy común, pero no es normal, y se puede mejorar mucho desde casa, trabajando en el orden correcto. <span data-only="vip">Elige cómo hacerlo: a tu ritmo en mi comunidad, o 1:1 conmigo, mes a mes y sin compromiso.</span><span data-only="core">En mi comunidad lo haces guiada paso a paso, con rutinas cortas, nutrición sencilla y una clase en vivo cada semana. Desde $29 al mes y cancelas cuando quieras.</span></p>
-      <div class="cta">
-        <a class="btn btn-primary btn-lg" href="#precios" id="heroCta"><span data-only="vip">Quiero empezar mi recuperación</span><span data-only="core">Unirme a la comunidad</span></a>
-        <button class="btn btn-ghost" type="button" id="quizBtn" hidden>¿Cuál es mi plan? · 3 preguntas</button>
+    </div>
+  </div>
+</section>
+
+<section class="price-sec" id="precios">
+  <div class="wrap">
+    <h2 class="sr-only">Planes y precios</h2>
+    <p class="bf-line" id="bfLine" hidden></p>
+    <nav class="tjump" aria-label="Los tres planes"><button type="button" data-jump="tierCore">CORE <b>$29</b></button><button type="button" data-jump="tierHipo">Hipopresivos <b>$44</b></button><button type="button" data-jump="tier11">1:1 con Cami <b>$129</b></button></nav>
+    <div class="tiers" id="tiers">
+      <article class="tier main" id="tierCore" data-tier="standard">
+        <span class="badge">La más elegida</span>
+        <span class="tag">A tu ritmo, con otras mamás</span>
+        <h3>Comunidad CORE</h3>
+        <div class="pr"><span class="n">$29</span><span class="u">USD / mes</span><span class="u alt-pay">o $290 al año</span></div>
+        <p class="ref" hidden></p>
+        <ul class="feat"><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Rutinas guiadas: reconectar, rehabilitar, fortalecer</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Rutinas de 10 minutos y nutrición sencilla</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Clase en vivo cada miércoles y comunidad de mamás</span></li></ul>
+        <a class="btn btn-primary" id="skoolBtn" href="https://www.skool.com/momlifecamila/plans?tier=standard">Empezar con CORE</a>
+        <p class="how">En Skool toca <b>Estándar</b> (o Standard), crea tu cuenta y paga con tarjeta. Entras al instante.</p>
+        <button class="det-btn" type="button" data-det="standard">Ver detalles</button>
+      </article>
+
+      <article class="tier" id="tierHipo" data-tier="premium">
+        <span class="tag">Para diástasis, escapes o pesadez</span>
+        <h3>CORE + Hipopresivos</h3>
+        <div class="pr"><span class="n">$44</span><span class="u">USD / mes</span><span class="u alt-pay">o $440 al año</span></div>
+        <p class="ref" hidden></p>
+        <ul class="feat"><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Todo lo de la Comunidad CORE</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Curso completo de Hipopresivos: recoge el abdomen desde adentro</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Quita presión al suelo pélvico, paso a paso</span></li></ul>
+        <a class="btn btn-primary" id="hipoBtn" href="https://www.skool.com/momlifecamila/plans?tier=premium">Empezar con Hipopresivos</a>
+        <p class="how">En Skool toca <b>Premium</b>, crea tu cuenta y paga con tarjeta. Entras al instante.</p>
+        <button class="det-btn" type="button" data-det="premium">Ver detalles</button>
+      </article>
+
+      <article class="tier" id="tier11" data-tier="vip">
+        <span class="badge">Conmigo, cada día</span>
+        <span class="tag">Un plan hecho para ti</span>
+        <h3>Programa 1:1 con Cami</h3>
+        <div class="pr"><span class="n">$129</span><span class="u">USD / mes</span><span class="u alt-pay">o $1290 al año</span></div>
+        <p class="ref" hidden></p>
+        <ul class="feat"><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Evaluación de tu diástasis, suelo pélvico y postura</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Rutina y menú hechos para tu cuerpo</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>WhatsApp diario conmigo y chequeo cada mes</span></li><li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg><span>Comunidad e Hipopresivos incluidos</span></li></ul>
+        <a class="btn btn-primary" id="buyBtn" href="https://www.skool.com/momlifecamila/plans?tier=vip">Empezar con Cami</a>
+        <p class="how">En Skool toca <b>VIP</b>, crea tu cuenta y paga con tarjeta. Entras al instante.</p>
+        <p class="pay-note" id="payNote" hidden></p>
+        <p class="pay-warn" id="payWarn" hidden></p>
+        <p class="pay-hint" id="payHint" hidden></p>
+        <p class="cupos" id="cuposLine" hidden></p>
+        <p class="bono" id="bonoLine" hidden></p>
+        <button class="det-btn" type="button" data-det="vip">Ver detalles</button>
+      </article>
+      <article class="tier" id="tierCita" data-tier="cita" hidden>
+        <span class="tag">¿Quieres hablar primero conmigo?</span>
+        <h3>Cita de evaluación</h3>
+        <p class="desc">Videollamada de 45 min para evaluar tu diástasis, tu suelo pélvico y tu postura.</p>
+        <div class="pr"><span class="n">$29</span><span class="u">USD · pago único</span></div>
+        <a class="btn btn-ghost" id="citaBtn" href="#">Agendar mi cita</a>
+      </article>
+    </div>
+    <div class="tdots" id="tdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <div class="price-foot">
+      <p class="pf-links"><a href="#resultados">Mira los resultados de mamás reales ↓</a><br><a id="shareWa" href="#" target="_blank" rel="noopener">¿Lo quieres hablar con tu esposo? Mándale esta página</a></p>
+      <p class="muted pf-line">Todo es mes a mes y lo cancelas tú misma en Skool. En Skool eliges mensual o anual (pagas 10 meses y tienes 12). Precios en USD.</p>
+      <p class="pay-legal" id="payLegal">Al pagar en Skool aceptas los <a id="payTerms" href="terminos.html">Términos y condiciones</a> (incluida la información sobre tu derecho de desistimiento) y confirmas que has leído la <a id="payPrivacy" href="privacidad.html">Política de privacidad</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quiz-sec" id="quizSec" hidden>
+  <div class="wrap">
+    <div class="quiz" id="quiz">
+      <a class="qbf" id="quizBf" href="#precios" hidden><svg class="bf-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.6 5 6.2 5c2 0 3.3 1.1 4 2.2.7-1.1 2-2.2 4-2.2 3.6 0 5.3 3.6 3.8 6.9C19.5 16.4 12 21 12 21z"/></svg><span id="quizBfText"></span></a>
+      <div class="qin">
+        <div class="qtop"><span class="qdots" id="quizDots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+        <p class="qk intro" id="quizKicker">¿No sabes cuál elegir? Tres preguntas y te digo cuál es para ti.</p>
+        <h2 id="quizTitle" tabindex="-1">¿Qué es lo que más quieres cambiar?</h2>
+        <div id="quizBody" aria-live="polite"></div>
       </div>
     </div>
-    <div class="vcol">
-      <div class="frame hero-img"><img src="assets/video-poster.jpg" alt="Camila Haushalter, entrenadora postparto" onerror="this.parentElement.classList.add('ph')"></div>
-      <div class="hero-card">
-        <p class="hc-t">Así funciona, en corto</p>
-        <ol class="hc-steps">
-          <li><span class="n">1</span><span><b>Reconectar:</b> respiración y core profundo para que tu abdomen vuelva a contener la presión.</span></li>
-          <li><span class="n">2</span><span><b>Rehabilitar:</b> rutinas cortas en casa que ayudan a cerrar la diástasis (la separación del abdomen) y alivian la espalda.</span></li>
-          <li><span class="n">3</span><span><b>Fortalecer:</b> fuerza, glúteo, hipopresivos (respiración que recoge el abdomen desde dentro) y comida real, sin dietas extremas.</span></li>
-        </ol>
-        <p class="hc-note" data-only="vip">A tu ritmo en la comunidad desde <b>$29 al mes</b>, o 1:1 conmigo por <b>$129 al mes</b>. Mes a mes: cancelas cuando quieras.</p>
-        <p class="hc-note" data-only="core">Todo guiado en la comunidad por <b>$29 al mes</b> (con Hipopresivos, $44). Mes a mes: cancelas cuando quieras.</p>
-      </div>
+    <p class="alt-hint" id="hablar">¿Prefieres contármelo tú? <a id="waPrecios" href="https://wa.me/4917623749515?text=Hola%20Cami%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20no%20s%C3%A9%20qu%C3%A9%20plan%20elegir." target="_blank" rel="noopener">Escríbeme por WhatsApp</a> y lo vemos juntas.</p>
+  </div>
+</section>
+
+<section class="det-sec" id="detalles">
+  <div class="wrap">
+    <h2>Mira cada plan en detalle</h2>
+    <div class="det-tabs" role="group" aria-label="Elige el plan">
+      <button type="button" data-det="standard" aria-pressed="true">Comunidad CORE</button>
+      <button type="button" data-det="premium" aria-pressed="false">CORE + Hipopresivos</button>
+      <button type="button" data-det="vip" aria-pressed="false">Programa 1:1</button>
+    </div>
+  </div>
+</section>
+
+<section class="inc-sec" data-only="core">
+  <div class="wrap pad">
+    <h2>Qué incluye la Comunidad CORE</h2>
+    <p class="lead" style="margin-top:14px">Mi método completo para avanzar a tu ritmo, con rutinas guiadas, nutrición sencilla y mamás de distintos países en tu mismo camino. Las dudas las resuelvo en la clase en vivo de los miércoles; si quieres que te responda yo cada día, eso es el Programa 1:1. Mes a mes, y cancelas cuando quieras.</p>
+    <div class="inc-grid">
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h3l2-5 3 10 2-5h2"/></svg></div><h3>Rutinas guiadas por etapa</h3><p>Reconectar, rehabilitar, fortalecer: cada etapa con sus rutinas en video, en casa y con lo que tienes. Tú eliges dónde empezar según cómo está tu cuerpo.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Rutinas de 10 minutos</h3><p>Para los días en que el bebé no da tregua: rutinas cortas que mantienen el progreso sin culpa.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-9 12-9 16 0"/><path d="M12 5c3 0 5 2 5 5-3 0-5-2-5-5z"/></svg></div><h3>Nutrición sencilla</h3><p>Comida real, compatible con la lactancia, para desinflamarte y tener energía. Sin dietas extremas ni pasar hambre.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Clase en vivo cada miércoles</h3><p>Entrenamos juntas en vivo cada miércoles a las 17:00 (hora de Alemania); si no puedes, queda grabada. Aquí resuelvo las dudas más comunes de la comunidad.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-6 6-6s5 2 6 6M12 20c1-4 4-6 6-6"/></svg></div><h3>Comunidad de mamás</h3><p>Publicaciones y chat con mamás de distintos países que hacen el mismo camino: como un Instagram privadito, solo de mamás. Compartes avances, preguntas y motivación.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 10c2-3 5-3 7 0 2-3 5-3 7 0"/></svg></div><h3>Hipopresivos, si los necesitas</h3><p>Con el plan CORE + Hipopresivos ($44 al mes) sumas el curso completo: respiración y postura que quitan presión al suelo pélvico y recogen el abdomen desde adentro. <button class="lnk" type="button" data-det="premium">Ver ese plan</button></p></article>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-primary btn-lg" type="button" data-buy="standard">Empezar con CORE · $29 al mes</button>
+      <span class="muted"><span data-bf-hide>o CORE + Hipopresivos por $44 · </span><span data-bf-show hidden>Oferta especial · </span>cancela cuando quieras · precios en USD</span>
+    </div>
+  </div>
+</section>
+<section class="inc-sec" data-only="premium">
+  <div class="wrap pad">
+    <h2>Qué incluye CORE + Hipopresivos</h2>
+    <p class="lead" style="margin-top:14px">Toda la Comunidad CORE más el curso completo de Hipopresivos, para ir a fondo con tu abdomen y tu suelo pélvico. A tu ritmo, desde casa, mes a mes y cancelas cuando quieras.</p>
+    <div class="inc-grid">
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 10c2-3 5-3 7 0 2-3 5-3 7 0"/></svg></div><h3>Curso completo de Hipopresivos</h3><p>Respiración y postura que reducen la presión dentro del abdomen: recogen la cintura desde adentro, como si algo te abrazara el estómago. Con su propia progresión, de lo básico a lo avanzado.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h3>Para diástasis, escapes y pesadez</h3><p>Ideal si tienes diástasis (la separación del abdomen), se te escapa un poquito de orina al reír o toser, o sientes pesadez abajo. Le quitamos presión al suelo pélvico paso a paso.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h3l2-5 3 10 2-5h2"/></svg></div><h3>Rutinas guiadas por etapa</h3><p>Todo lo de la comunidad: reconectar, rehabilitar, fortalecer, cada etapa con sus rutinas en video, en casa y con lo que tienes.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Rutinas de 10 minutos</h3><p>Para los días en que el bebé no da tregua: rutinas cortas que mantienen el progreso sin culpa.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Clase en vivo cada miércoles</h3><p>Entrenamos juntas en vivo cada miércoles a las 17:00 (hora de Alemania); si no puedes, queda grabada.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-6 6-6s5 2 6 6M12 20c1-4 4-6 6-6"/></svg></div><h3>Comunidad de mamás y nutrición</h3><p>Nutrición sencilla, sin dietas extremas, y mamás de distintos países en tu mismo camino para compartir avances y preguntas.</p></article>
+    </div>
+    <p class="muted hipo-note">Los hipopresivos no se recomiendan durante el embarazo, si tienes hipertensión o alguna condición cardíaca, ni antes del alta médica postparto.</p>
+    <div class="cta-row">
+      <button class="btn btn-primary btn-lg" type="button" data-buy="premium">Empezar con Hipopresivos · $44 al mes</button>
+      <span class="muted"><span data-bf-hide>o $440 al año · </span><span data-bf-show hidden>Oferta especial · </span>cancela cuando quieras · precios en USD</span>
+    </div>
+  </div>
+</section>
+<section class="inc-sec" data-only="vip">
+  <div class="wrap pad">
+    <h2>Qué incluye el Programa 1:1 con Cami</h2>
+    <p class="lead" style="margin-top:14px">Mes a mes conmigo, con un plan hecho para tu cuerpo, tu parto y tu vida real de mamá. Es como si estuviera en tu casa entrenándote. Sigues el tiempo que te sirva y cancelas cuando quieras.</p>
+    <div class="inc-grid">
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div><h3>Formulario y evaluación inicial</h3><p>Tu historia, tu parto y tres pruebas (diástasis, tos y suelo pélvico) para saber exactamente dónde está tu cuerpo. Sin maquillar nada.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h3l2-5 3 10 2-5h2"/></svg></div><h3>Rutina personalizada por etapas</h3><p>Tu mapa del tesoro: reconectar, rehabilitar, fortalecer. Un plan de entrenamiento armado para tu cuerpo según tu evaluación, con video de cada ejercicio, en casa y con lo que tienes.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-9 12-9 16 0"/><path d="M12 5c3 0 5 2 5 5-3 0-5-2-5-5z"/></svg></div><h3>Menú personalizado</h3><p>Comida real, sencilla y compatible con la lactancia. Para tener energía, desinflamarte y que tu cuerpo responda, sin pasar hambre. Un plan a prueba de días malos.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>WhatsApp diario y chequeos mensuales</h3><p>Si todos los días tienes una pregunta, todos los días tengo una respuesta. Me mandas tus videos y corrijo tu técnica. Cada mes: fotos, medidas, peso y ajuste del plan.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-6 6-6s5 2 6 6M12 20c1-4 4-6 6-6"/></svg></div><h3>Comunidad CORE e Hipopresivos incluidos</h3><p>Biblioteca de rutinas por etapa, el curso de Hipopresivos, rutinas de 10 minutos, una clase en vivo cada miércoles (grabada si no puedes) y mamás de distintos países en tu mismo camino.</p></article>
+      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h3>Trabajo de cicatriz si tuviste cesárea</h3><p>Técnica de masaje para que la cicatriz no se pegue por dentro, deje de sentirse dormida y tu abdomen recupere sensibilidad y fuerza.</p></article>
+    </div>
+    <div class="cta-row">
+      <button class="btn btn-primary btn-lg" type="button" data-buy="vip">Empezar con Cami · $129 al mes</button>
+      <span class="muted"><span data-bf-hide>o $1290 al año · </span><span data-bf-show hidden>Oferta especial · </span>cancela cuando quieras · precios en USD</span>
     </div>
   </div>
 </section>
@@ -620,43 +806,7 @@ window.CAMI_CONFIG = {
   </div>
 </section>
 
-<section class="inc-sec" data-only="vip">
-  <div class="wrap pad">
-    <h2>Qué incluye el Programa 1:1 con Cami</h2>
-    <p class="lead" style="margin-top:14px">Mes a mes conmigo, con un plan hecho para tu cuerpo, tu parto y tu vida real de mamá. Es como si estuviera en tu casa entrenándote. Sigues el tiempo que te sirva y cancelas cuando quieras.</p>
-    <div class="inc-grid">
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3" width="16" height="18" rx="2"/></svg></div><h3>Formulario y evaluación inicial</h3><p>Tu historia, tu parto y tres pruebas (diástasis, tos y suelo pélvico) para saber exactamente dónde está tu cuerpo. Sin maquillar nada.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h3l2-5 3 10 2-5h2"/></svg></div><h3>Rutina personalizada por etapas</h3><p>Tu mapa del tesoro: reconectar, rehabilitar, fortalecer. Un plan de entrenamiento armado para tu cuerpo según tu evaluación, con video de cada ejercicio, en casa y con lo que tienes.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-9 12-9 16 0"/><path d="M12 5c3 0 5 2 5 5-3 0-5-2-5-5z"/></svg></div><h3>Menú personalizado</h3><p>Comida real, sencilla y compatible con la lactancia. Para tener energía, desinflamarte y que tu cuerpo responda, sin pasar hambre. Un plan a prueba de días malos.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg></div><h3>WhatsApp diario y chequeos mensuales</h3><p>Si todos los días tienes una pregunta, todos los días tengo una respuesta. Me mandas tus videos y corrijo tu técnica. Cada mes: fotos, medidas, peso y ajuste del plan.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-6 6-6s5 2 6 6M12 20c1-4 4-6 6-6"/></svg></div><h3>Comunidad CORE e Hipopresivos incluidos</h3><p>Biblioteca de rutinas por etapa, el curso de Hipopresivos, rutinas de 10 minutos, una clase en vivo cada miércoles (grabada si no puedes) y mamás de distintos países en tu mismo camino.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 0114 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div><h3>Trabajo de cicatriz si tuviste cesárea</h3><p>Técnica de masaje para que la cicatriz no se pegue por dentro, deje de sentirse dormida y tu abdomen recupere sensibilidad y fuerza.</p></article>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="#precios">Ver precios y empezar</a>
-      <span class="muted"><span data-bf-hide>Desde $29 al mes · </span><span data-bf-show hidden>Oferta especial · </span>cancela cuando quieras · precios en USD</span>
-    </div>
-  </div>
-</section>
 
-<section class="inc-sec" data-only="core">
-  <div class="wrap pad">
-    <h2>Qué incluye la Comunidad CORE</h2>
-    <p class="lead" style="margin-top:14px">Mi método completo para avanzar a tu ritmo, con rutinas guiadas, nutrición sencilla y mamás de distintos países en tu mismo camino. Mes a mes, y cancelas cuando quieras.</p>
-    <div class="inc-grid">
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h3l2-5 3 10 2-5h2"/></svg></div><h3>Rutinas guiadas por etapa</h3><p>Reconectar, rehabilitar, fortalecer: cada etapa con sus rutinas en video, en casa y con lo que tienes. Tú eliges dónde empezar según cómo está tu cuerpo.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div><h3>Rutinas de 10 minutos</h3><p>Para los días en que el bebé no da tregua: rutinas cortas que mantienen el progreso sin culpa.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19c4-9 12-9 16 0"/><path d="M12 5c3 0 5 2 5 5-3 0-5-2-5-5z"/></svg></div><h3>Nutrición sencilla</h3><p>Comida real, compatible con la lactancia, para desinflamarte y tener energía. Sin dietas extremas ni pasar hambre.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div><h3>Clase en vivo cada miércoles</h3><p>Entrenamos juntas en vivo cada miércoles a las 17:00 (hora de Alemania); si no puedes, queda grabada. Aquí resuelvo las dudas más comunes de la comunidad.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c1-4 4-6 6-6s5 2 6 6M12 20c1-4 4-6 6-6"/></svg></div><h3>Comunidad de mamás</h3><p>Publicaciones y chat con mamás de distintos países que hacen el mismo camino: como un Instagram privadito, solo de mamás. Compartes avances, preguntas y motivación.</p></article>
-      <article class="inc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#2B2522" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M5 10c2-3 5-3 7 0 2-3 5-3 7 0"/></svg></div><h3>Hipopresivos, si los necesitas</h3><p>Con el plan CORE + Hipopresivos ($44 al mes) sumas el curso completo: respiración y postura que quitan presión al suelo pélvico y recogen el abdomen desde dentro.</p></article>
-    </div>
-    <div class="cta-row">
-      <a class="btn btn-primary btn-lg" href="#tierCore">Unirme por $29 al mes</a>
-      <span class="muted"><span data-bf-hide>o CORE + Hipopresivos por $44 · </span><span data-bf-show hidden>Oferta especial · </span>cancela cuando quieras · precios en USD</span>
-    </div>
-  </div>
-</section>
 
 <section id="resultados">
   <div class="wrap pad">
@@ -703,117 +853,16 @@ window.CAMI_CONFIG = {
   </div>
 </section>
 
-<section class="price-sec" id="precios">
-  <svg class="blob blob-c" viewBox="0 0 520 520" aria-hidden="true"><path fill="#D4936A" opacity=".5" d="M261 32c58-4 112 26 150 70s57 101 41 151-70 86-115 110-82 42-128 37-92-33-128-74S17 232 31 183s60-83 104-109 68-38 126-42z"/></svg>
-  <svg class="blob blob-d" viewBox="0 0 300 300" aria-hidden="true"><path fill="#7D6A5C" opacity=".4" d="M150 20c45 0 90 25 115 65s25 95 5 135-70 60-120 60-95-20-120-60S5 130 25 90s80-70 125-70z"/></svg>
-  <div class="wrap pad">
-    <div class="price-intro">
-      <h2>Elige cómo quieres empezar</h2>
-      <p class="lead">Tres formas de trabajar conmigo. Sé que es una inversión: por eso todo es mes a mes, sin compromiso, y cancelas cuando quieras. Se paga en mi comunidad de Skool.</p>
-      <p class="bf-line" id="bfLine" hidden style="text-align:left;margin:16px auto 0;max-width:62ch"></p>
-      <nav class="tier-nav" aria-label="Las tres opciones">
-        <a href="#tier11" data-chip="vip"><b>Programa 1:1</b><span>$129 / mes</span></a>
-        <a href="#tierCore" data-chip="standard"><b>Comunidad CORE</b><span>$29 / mes</span></a>
-        <a href="#tierHipo" data-chip="premium"><b>CORE + Hipopresivos</b><span>$44 / mes</span></a>
-      </nav>
-    </div>
-
-    <div class="tiers" id="tiers">
-      <article class="tier main" id="tier11" data-tier="vip">
-        <span class="badge">Acompañamiento personal</span>
-        <span class="tag">¿Quieres que te acompañe yo, cada día?</span>
-        <h3>Programa 1:1 con Cami</h3>
-        <p class="desc">Rutina y menú hechos para ti, y WhatsApp diario conmigo. Mes a mes.</p>
-        <div class="pr"><span class="n">$129</span><span class="u">USD / mes · cancela cuando quieras</span><span class="u alt-pay">o $1290 al año</span></div>
-        <p class="ref" hidden></p>
-        <a class="btn btn-primary btn-lg" id="buyBtn" href="https://www.skool.com/momlifecamila/plans?tier=vip">Empezar mi recuperación</a>
-        <p class="pay-note" id="payNote">Suscripción mensual de $129 USD. Sin compromiso: la cancelas tú misma en Skool cuando quieras.</p>
-        <p class="pay-warn" id="payWarn" hidden></p>
-        <details class="dts">
-          <summary><span class="lbl-closed">Ver detalles y formas de pago</span><span class="lbl-open">Ocultar detalles</span></summary>
-          <div class="dt">
-            <ul class="feat">
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>Formulario y evaluación inicial</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>Rutina personalizada por etapas</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>Menú personalizado</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>WhatsApp diario y chequeos mensuales</li>
-              <li><svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>Comunidad CORE e Hipopresivos incluidos</li>
-            </ul>
-            <div class="pay-options" role="radiogroup" aria-label="Forma de pago">
-              <label class="pay"><input type="radio" name="pay" id="payMes" value="mes" checked autocomplete="off"><span><span class="pt">Mes a mes</span><span class="pn">Se renueva cada mes hasta que la canceles. Sin compromiso.</span></span><span class="pp" id="ppMes">$129 <small>USD / mes</small></span></label>
-              <label class="pay"><input type="radio" name="pay" id="payAnual" value="anual" autocomplete="off"><span><span class="pt">Año completo</span><span class="pn">Pagas 10 meses y tienes 12. Se renueva cada año hasta que la canceles.</span></span><span class="pp" id="ppAnual">$1290 <small>USD / año</small></span></label>
-            </div>
-            <p class="pay-hint" id="payHint" hidden></p>
-            <p class="pay-legal" id="payLegal">Al pagar en Skool aceptas los <a id="payTerms" href="terminos.html">Términos y condiciones</a> (incluida la información sobre tu derecho de desistimiento) y confirmas que has leído la <a id="payPrivacy" href="privacidad.html">Política de privacidad</a>.</p>
-            <p class="cupos" id="cuposLine" hidden></p>
-            <p class="bono" id="bonoLine" hidden></p>
-            <div class="trust">
-              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2"/></svg>Pago seguro con tarjeta</span>
-              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg>Formulario de inicio al pagar</span>
-              <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8l4 4 8-8"/></svg>Precios en dólares (USD), impuestos incluidos</span>
-            </div>
-            <ol class="steps" aria-label="Cómo funciona el pago">
-              <li>Toca el botón: te lleva directo a los planes de mi comunidad en Skool. Asegúrate de estar en la pestaña <strong>VIP</strong> ("Programa 1:1").</li>
-              <li>Toca el botón de unirte a VIP y crea tu cuenta (nombre, correo y contraseña). Elige la opción que marcaste aquí: mensual ("/month") o anual ("/year").</li>
-              <li>Paga con tarjeta. Entras de inmediato y encuentras el enlace al formulario de inicio en el curso "Programa 1:1".</li>
-            </ol>
-            <a class="btn btn-primary btn-lg" id="buyBtn2" href="https://www.skool.com/momlifecamila/plans?tier=vip">Empezar mi recuperación</a>
-          </div>
-        </details>
-      </article>
-
-      <article class="tier" id="tierCore" data-tier="standard">
-        <span class="tag">¿Prefieres ir a tu ritmo?</span>
-        <h3>Comunidad CORE</h3>
-        <p class="desc">Rutinas guiadas por etapa, nutrición y clase en vivo semanal. Sin acompañamiento 1:1.</p>
-        <div class="pr"><span class="n">$29</span><span class="u">USD / mes · cancela cuando quieras</span><span class="u alt-pay">o $290 al año</span></div>
-        <p class="ref" hidden></p>
-        <a class="btn btn-ghost" id="skoolBtn" href="https://www.skool.com/momlifecamila/plans?tier=standard">Unirme a la comunidad</a>
-        <details class="dts">
-          <summary><span class="lbl-closed">Ver detalles</span><span class="lbl-open">Ocultar detalles</span></summary>
-          <div class="dt">
-            <p>Rutinas guiadas por etapa (reconectar, rehabilitar, fortalecer), rutinas de 10 minutos, nutrición sencilla y una clase en vivo cada miércoles. Sin acompañamiento 1:1 ni respuestas individuales a tus preguntas, pero con mi método para avanzar a tu ritmo y mamás de distintos países en tu mismo camino. Todo está en Skool, mi comunidad privada. El año completo cuesta $290 USD: pagas 10 meses y tienes 12. El curso de Hipopresivos no está incluido: lo tienes en <a href="#tierHipo">CORE + Hipopresivos</a>.</p>
-          </div>
-        </details>
-      </article>
-
-      <article class="tier" id="tierHipo" data-tier="premium">
-        <span class="tag">¿Quieres ir más a fondo con tu abdomen y tu suelo pélvico?</span>
-        <h3>CORE + Hipopresivos</h3>
-        <p class="desc">Todo lo de la comunidad más el curso completo de Hipopresivos.</p>
-        <div class="pr"><span class="n">$44</span><span class="u">USD / mes · cancela cuando quieras</span><span class="u alt-pay">o $440 al año</span></div>
-        <p class="ref" hidden></p>
-        <a class="btn btn-ghost" id="hipoBtn" href="https://www.skool.com/momlifecamila/plans?tier=premium">Unirme con Hipopresivos</a>
-        <details class="dts">
-          <summary><span class="lbl-closed">Ver detalles</span><span class="lbl-open">Ocultar detalles</span></summary>
-          <div class="dt">
-            <p>La Comunidad CORE completa (rutinas por etapa, nutrición, clase en vivo semanal) más el curso de Hipopresivos: la técnica de respiración y postura que quita presión al suelo pélvico, ayuda a cerrar la diástasis y recoge el abdomen desde dentro, como si algo te abrazara el estómago. Ideal si tienes diástasis, escapes de orina o pesadez pélvica. El año completo cuesta $440 USD: pagas 10 meses y tienes 12.</p>
-          </div>
-        </details>
-      </article>
-
-      <article class="tier" id="tierCita" data-tier="cita" hidden>
-        <span class="tag">¿Quieres hablar primero conmigo?</span>
-        <h3>Cita de evaluación</h3>
-        <p class="desc">Videollamada de 45 min para evaluar tu diástasis, tu suelo pélvico y tu postura.</p>
-        <div class="pr"><span class="n">$29</span><span class="u">USD · pago único</span></div>
-        <a class="btn btn-ghost" id="citaBtn" href="#">Agendar mi cita</a>
-      </article>
-    </div>
-    <p class="alt-hint" id="hablar" style="text-align:center;margin-top:22px">¿No sabes cuál elegir? <a id="waPrecios" href="https://wa.me/4917623749515?text=Hola%20Cami%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20no%20s%C3%A9%20qu%C3%A9%20plan%20elegir." target="_blank" rel="noopener">Escríbeme por WhatsApp</a> y lo vemos juntas.</p>
-  </div>
-</section>
-
 <section class="faq-sec">
   <div class="wrap pad" style="padding-top:0">
     <h2 style="text-align:center">Preguntas frecuentes</h2>
     <div class="faq">
       <details><summary>¿Cuál es la diferencia entre la comunidad y el Programa 1:1?</summary><div class="a">En la <strong>Comunidad CORE</strong> ($29 al mes) avanzas a tu ritmo con mi método y con otras mamás en el mismo camino: rutinas guiadas por etapa, nutrición y una clase en vivo cada miércoles. <strong>CORE + Hipopresivos</strong> ($44 al mes) suma el curso completo de Hipopresivos. En el <strong>Programa 1:1</strong> ($129 al mes) te acompaño yo: hago tu evaluación, armo tu rutina y tu menú para tu cuerpo y te respondo cada día por WhatsApp; la comunidad y los Hipopresivos van incluidos. Si no sabes cuál elegir, escríbeme por WhatsApp y lo vemos juntas.</div></details>
-      <details><summary>¿Cómo pago y qué pasa después?</summary><div class="a">El pago se hace en mi comunidad en Skool: tocas el botón y llegas directo a los planes. Eliges la pestaña de tu plan (Estándar = Comunidad CORE, Premium = CORE + Hipopresivos, VIP = Programa 1:1), tocas el botón de unirte, creas tu cuenta (nombre, correo y contraseña), eliges mensual ("/month") o anual ("/year") y pagas con tarjeta. Entras de inmediato. En el Programa 1:1 encuentras el enlace al formulario de inicio en el curso "Programa 1:1"; con tus respuestas y las tres pruebas hago tu evaluación, y en pocos días tienes tu rutina y tu menú personalizados. Desde ese momento me escribes por WhatsApp todos los días que lo necesites.</div></details>
+      <details><summary>¿Cómo pago y qué pasa después?</summary><div class="a">El pago se hace en mi comunidad en Skool: tocas el botón y llegas directo a los planes. Eliges la pestaña de tu plan (Estándar o Standard = Comunidad CORE, Premium = CORE + Hipopresivos, VIP = Programa 1:1), tocas el botón de unirte, creas tu cuenta (nombre, correo y contraseña), eliges mensual ("/month") o anual ("/year") y pagas con tarjeta. Entras de inmediato. En el Programa 1:1 encuentras el enlace al formulario de inicio en el curso "Programa 1:1"; con tus respuestas y las tres pruebas hago tu evaluación, y en pocos días tienes tu rutina y tu menú personalizados. Desde ese momento me escribes por WhatsApp todos los días que lo necesites.</div></details>
       <details><summary>¿Puedo cancelar cuando quiera?</summary><div class="a">Sí. Todos los planes son mes a mes (o año a año, si eliges el anual), sin compromiso. Cancelas tú misma en Skool, en la configuración de tu membresía, o me escribes y lo hago yo. Conservas el acceso hasta el final del período que ya pagaste y no se cobra nada más.</div></details>
       <details><summary>¿Cuánto dura el Programa 1:1?</summary><div class="a">Lo que tú necesites. Cada cuerpo lleva su ritmo: hay mamás que en unos meses ya tienen un core funcional y siguen solas en la comunidad, y otras que se quedan más tiempo conmigo para fortalecer. Te lo digo claro: no quiero que te quedes pagándome para siempre. Como es mes a mes, lo decides tú cada mes.</div></details>
       <details><summary>¿Mi diástasis se puede corregir de verdad?</summary><div class="a">En la mayoría de los casos mejora mucho. Es muy común, pero no es normal, y se trabaja con ejercicios desde casita, en el orden correcto. Te lo digo con honestidad: hay un punto en el que la genética marca el límite, y cada cuerpo responde distinto, pero un abdomen funcional, sin dolor y más recogido es lo que buscamos y lo que la mayoría de mis mamás consigue. Si tienes un diagnóstico médico (por ejemplo prolapso o hernia), consulta también a tu médico o fisioterapeuta de suelo pélvico.</div></details>
-      <details><summary>¿Qué son los Hipopresivos y por qué van aparte?</summary><div class="a">Son ejercicios de respiración y postura que reducen la presión dentro del abdomen: ayudan a cerrar la diástasis, alivian el suelo pélvico y recogen la cintura desde dentro, como si algo te abrazara el estómago. Es un curso completo con su propia progresión, por eso lo ofrezco como plan aparte (CORE + Hipopresivos). En el Programa 1:1 ya está incluido.</div></details>
+      <details><summary>¿Qué son los Hipopresivos y por qué van aparte?</summary><div class="a">Son ejercicios de respiración y postura que reducen la presión dentro del abdomen: ayudan a cerrar la diástasis, alivian el suelo pélvico y recogen la cintura desde adentro, como si algo te abrazara el estómago. Es un curso completo con su propia progresión, por eso lo ofrezco como plan aparte (CORE + Hipopresivos). En el Programa 1:1 ya está incluido.</div></details>
       <details><summary>¿Es solo respirar y hacer ejercicios suaves?</summary><div class="a">No. La respiración y la reconexión son la base de las primeras semanas. Después rehabilitamos y fortalecemos de verdad: fuerza, glúteo, hipopresivos. Muchas mamás que llegaron con escapes de orina han vuelto a correr.</div></details>
       <details><summary>Ya tengo nutricionista o fisioterapeuta. ¿Me sirve igual?</summary><div class="a">Sí. Entrenamiento y nutrición son las dos patas de la misma mesa: si una cojea, el resultado se desequilibra. En el 1:1 miro todo junto: cómo respiras, tu pelvis, tu postura, tu cicatriz y lo que comes.</div></details>
       <details><summary>Tuve cesárea. ¿Puedo hacerlo?</summary><div class="a">Sí. El método está pensado también para cesárea: empezamos por la respiración y la activación profunda, trabajamos la cicatriz y progresamos según cómo responde tu cuerpo. Solo necesitas la autorización de tu médico para hacer ejercicio.</div></details>
@@ -833,6 +882,7 @@ window.CAMI_CONFIG = {
     <h2>Trabajemos juntas</h2>
     <p data-only="vip">Tu cuerpo no "se quedó así". Solo necesita que lo acompañen en el orden correcto, y yo estoy ahí cada día para que nunca te sientas solita en el proceso. Empieza hoy y en pocas semanas me cuentas cómo te sientes.</p>
     <p data-only="core">Tu cuerpo no "se quedó así". Solo necesita el orden correcto y constancia, y en la comunidad lo tienes guiado paso a paso, con mamás de distintos países en tu mismo camino. Empieza hoy por $29 al mes y cancela cuando quieras.</p>
+    <p data-only="premium">Tu cuerpo no "se quedó así". Solo necesita el orden correcto y constancia: con CORE + Hipopresivos trabajas tu abdomen y tu suelo pélvico desde adentro, paso a paso, con mamás de distintos países en tu mismo camino. Empieza hoy por $44 al mes y cancela cuando quieras.</p>
     <div class="cta">
       <a class="btn btn-primary btn-lg" href="#precios">Empezar mi recuperación</a>
       <a class="btn btn-ghost" id="waBtn" href="https://wa.me/4917623749515?text=Hola%20Cami%2C%20vengo%20de%20tu%20p%C3%A1gina%20web%20y%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%201%3A1." target="_blank" rel="noopener">Escribirme por WhatsApp</a>
@@ -865,23 +915,11 @@ window.CAMI_CONFIG = {
   <p class="guide-note guide-legal" id="guideLegal">Al pagar en Skool aceptas los <a id="guideTerms" href="terminos.html">Términos y condiciones</a> (incluida la información sobre tu derecho de desistimiento) y confirmas que has leído la <a id="guidePrivacy" href="privacidad.html">Política de privacidad</a>.</p>
 </dialog>
 
-<!-- Quiz beim Einstieg (Entwurf Hausi 05.11.): 3 Fragen, Frage 2 hängt von Frage 1 ab, Ergebnis = empfohlene Kachel.
-     Inhalt steht im Skript (quizData). Schalter: CAMI_CONFIG.quiz.activo; ?quiz=1 erzwingt, ?quiz=0 unterdrückt. -->
-<dialog id="quiz" class="quiz" aria-labelledby="quizTitle">
-  <!-- Black-Friday-Streifen im Quiz (Hausi 05.11.): Countdown ab 11.11. bzw. die Aktion, damit es schon über den Fragen sichtbar ist -->
-  <a class="qbf" id="quizBf" href="#precios" hidden><svg class="bf-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.6 5 6.2 5c2 0 3.3 1.1 4 2.2.7-1.1 2-2.2 4-2.2 3.6 0 5.3 3.6 3.8 6.9C19.5 16.4 12 21 12 21z"/></svg><span id="quizBfText"></span></a>
-  <div class="qin">
-    <div class="qtop"><span class="qdots" id="quizDots" aria-hidden="true"><i class="on"></i><i></i><i></i></span><button class="qskip" type="button" id="quizSkip">Saltar e ir a la página</button></div>
-    <p class="qk" id="quizKicker">Pregunta 1 de 3</p>
-    <h2 id="quizTitle" tabindex="-1">¿Cómo quieres trabajar tu recuperación?</h2>
-    <div id="quizBody"></div>
-  </div>
-</dialog>
 
 <script>
 (function(){
   var C = window.CAMI_CONFIG || {};
-  if(!document.body.getAttribute('data-variant'))document.body.setAttribute('data-variant','vip');   // Standardvariante (falls das body-Attribut fehlt, z. B. in der Artefakt-Vorschau)
+  if(!document.body.getAttribute('data-variant'))document.body.setAttribute('data-variant','core');   // Standardvariante (falls das body-Attribut fehlt, z. B. in der Artefakt-Vorschau)
   var P = C.precios || {standard:29, premium:44, vip:129};
   function fmtUsd(n){ return '$'+String(n); }   // ohne Tausendertrenner: „$1.290“ liest sich in MX/PE/USA wie 1,29 $ (Prüfagent 06.11.)
   // Die drei Stufen: Kachel, Skool-Link, Chip in der Mini-Navigation, Name der Skool-Pestaña
@@ -893,28 +931,13 @@ window.CAMI_CONFIG = {
   var KEYS=['vip','premium','standard'];
   var price = {standard:P.standard, premium:P.premium, vip:P.vip};   // aktuell gültige Monatspreise (Black Friday setzt sie um)
   var btn=document.getElementById('buyBtn'), note=document.getElementById('payNote'), warn=document.getElementById('payWarn'), hint=document.getElementById('payHint');
-  function payKey(){ return (document.querySelector('input[name=pay]:checked')||{}).value||'mes'; }
-  function apply(){
-    var key=payKey(), p=price.vip, url=TIERS.vip.url;
-    note.textContent = key==='anual'
-      ? 'Suscripción anual de '+fmtUsd(p*10)+' USD: pagas 10 meses y tienes 12. Se renueva cada año; la cancelas en Skool cuando quieras.'
-      : 'Suscripción mensual de '+fmtUsd(p)+' USD. Sin compromiso: la cancelas tú misma en Skool cuando quieras.';
-    hint.hidden=true;
-    var btn2=document.getElementById('buyBtn2'); if(btn2&&url)btn2.href=url;
-    if(url){btn.href=url;btn.classList.remove('btn-disabled');btn.removeAttribute('aria-disabled');btn.removeAttribute('tabindex');warn.hidden=true;}
-    else{btn.href='#precios';btn.classList.add('btn-disabled');btn.setAttribute('aria-disabled','true');btn.setAttribute('tabindex','-1');warn.hidden=false;warn.textContent='Kein Kauflink: skoolUrl in CAMI_CONFIG fehlt (nur sichtbar, solange der Link leer ist).';}
-  }
+  function payKey(){ return 'mes'; }   // Monat/Jahr wählt die Kundin seit 18.12. direkt in Skool
+  function apply(){ var url=TIERS.vip.url; if(url&&btn)btn.href=url; }
   var legal=document.getElementById('payLegal');
+  if(legal&&C.termsUrl&&C.privacyUrl){document.getElementById('payTerms').href=C.termsUrl;document.getElementById('payPrivacy').href=C.privacyUrl;legal.hidden=false;}
+  else if(legal){legal.hidden=true;}
   var glegal=document.getElementById('guideLegal');
-  if(C.termsUrl&&C.privacyUrl){document.getElementById('payTerms').href=C.termsUrl;document.getElementById('payPrivacy').href=C.privacyUrl;legal.hidden=false;
-    if(glegal){document.getElementById('guideTerms').href=C.termsUrl;document.getElementById('guidePrivacy').href=C.privacyUrl;}}
-  else{legal.hidden=true; if(glegal)glegal.hidden=true;}
-  // „o $1290 al año" in der 1:1-Kachel: Klick öffnet die Details und wählt das Jahr
-  var altPay=document.querySelector('#tier11 .alt-pay');
-  if(altPay){altPay.setAttribute('role','button');altPay.setAttribute('tabindex','0');altPay.style.cursor='pointer';altPay.style.textDecoration='underline';altPay.style.textUnderlineOffset='3px';
-    function pickAnual(){var d=document.querySelector('#tier11 .dts'); if(d)d.open=true; var r=document.getElementById('payAnual'); if(r){r.checked=true; apply(); r.focus();}}
-    altPay.addEventListener('click',pickAnual); altPay.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pickAnual();}});}
-  document.querySelectorAll('input[name=pay]').forEach(function(r){r.addEventListener('change',apply)});
+  if(glegal&&C.termsUrl&&C.privacyUrl){document.getElementById('guideTerms').href=C.termsUrl;document.getElementById('guidePrivacy').href=C.privacyUrl;} else if(glegal){glegal.hidden=true;}
   apply();
   // Preise in Kachel, Chip und Zahlungsoptionen schreiben (normal oder Aktion mit durchgestrichenem Normalpreis)
   function renderTier(k, p, basePrice){
@@ -1111,7 +1134,7 @@ window.CAMI_CONFIG = {
     var io=new IntersectionObserver(function(es){ es.forEach(function(en){ if(en.isIntersecting&&track(path,true))io.disconnect(); }); },{threshold:th});
     io.observe(el);
   }
-  onSeen('#precios .tiers','/ver-precios',0.2); onSeen('section.final','/ver-final',0.3);
+  onSeen('#precios .tiers','/ver-precios',0.2); onSeen('#quizSec .quiz','/ver-quiz',0.4); onSeen('section.final','/ver-final',0.3);
   document.querySelectorAll('details.dts').forEach(function(d){ d.addEventListener('toggle',function(){ if(d.open)track('/ver-detalles',true); }); });
   // Verweildauer: nur Sekunden zählen, in denen die Seite sichtbar ist (Hintergrund-Tab zählt nicht).
   var vis=0; setInterval(function(){ if(document.hidden)return; vis++; if(vis===30)track('/tiempo-30s',true); if(vis===120)track('/tiempo-2min',true); },1000);
@@ -1132,146 +1155,150 @@ window.CAMI_CONFIG = {
     },500);
   }
 
-  // ---- Quiz beim Einstieg (Entwurf Hausi 05.11.) ----------------------------------------------------------------------
-  // Frage 1 verzweigt (a → q2a, b → q2b, c → q2c), Frage 3 ist für alle gleich (Budget) und deckelt das Ergebnis.
-  // Punkte je Antwort; höchste Punktzahl gewinnt, bei Gleichstand die Antwort auf Frage 1.
-  var quizData={
-    q1:{ n:1, intro:'Hola 🤍 Tres preguntas y te digo cuál de mis planes es para ti.', title:'¿Cómo quieres empezar?', opts:[
-      {icon:'✨', text:'A mi ritmo, con rutinas claras y otras mamás en el mismo camino', next:'q2a', score:{standard:2}},
-      {icon:'🎯', text:'Quiero ir a fondo con mi abdomen: diástasis, barriguita que no baja o escapes de orina al reír o toser', next:'q2b', score:{premium:2}},
-      {icon:'🤍', text:'Con Cami a mi lado: un plan hecho para mí y seguimiento cada día', next:'q2c', score:{vip:2}} ]},
-    q2a:{ n:2, title:'¿Cuánto tiempo real tienes a la semana?', opts:[
-      {text:'Unos 10 minutos al día, cuando el bebé duerme', next:'q3', score:{standard:1}},
-      {text:'20–30 minutos, 3 o 4 veces por semana', next:'q3', score:{standard:1}},
-      {text:'Poco y cada día distinto: necesito un plan que se adapte a mi vida real y alguien que me acompañe', next:'q3', score:{vip:3}} ]},
-    q2b:{ n:2, title:'¿Qué describe mejor cómo está tu abdomen hoy?', opts:[
-      {text:'Diástasis o barriguita que no baja (a veces con dolor en la espalda baja)', next:'q3', score:{premium:1}},
-      {text:'Se me escapa un poquito de orina al reír o toser, o siento pesadez abajo', next:'q3', score:{premium:1}},
-      {text:'Tuve cesárea: la cicatriz está dormida o tengo un bultito encima', next:'q3', score:{vip:2}},
-      {text:'Me inflamo muy seguido y voy mal al baño, aunque no coma mal', next:'q3', score:{vip:1,standard:1}},
-      {text:'No lo sé, y me da miedo hacer algo mal: prefiero que Cami lo evalúe conmigo', next:'q3', score:{vip:3}} ]},
-    q2c:{ n:2, title:'¿Qué te ha faltado hasta ahora?', opts:[
-      {text:'Alguien que me sostenga cuando yo no puedo: corrección y seguimiento cada día', next:'q3', score:{vip:1}},
-      {text:'Un plan de comidas y de ejercicio hecho para mi cuerpo', next:'q3', score:{vip:1}},
-      {text:'Rutinas claras para empezar ya, a mi ritmo', next:'q3', score:{standard:3}} ]},
-    q3:{ n:3, title:'Sé que es un esfuerzo. ¿Cuánto puedes invertir al mes?', opts:[
-      {text:'Hasta $30 USD', next:'res', cap:'standard'},
-      {text:'Hasta $50 USD', next:'res', cap:'premium'},
-      {text:'Más de $50, si es lo que mi cuerpo necesita', next:'res', cap:null} ]}
-  };
-  // Die 5 wichtigsten Punkte je Stufe (Ergebnisseite des Quiz)
-  var quizFacts={
-    standard:['Rutinas guiadas paso a paso: reconectar, rehabilitar, fortalecer','Rutinas para cuando solo tienes 10 minutos','Nutrición sencilla, sin dietas extremas','Clase en vivo conmigo cada miércoles (queda grabada)','Comunidad de mamás, como un Instagram privadito · cancelas cuando quieras'],
-    premium:['Todo lo de la Comunidad CORE: rutinas, nutrición y clase en vivo','Curso completo de Hipopresivos: respiración que recoge el abdomen desde dentro','Pensado para diástasis, escapes de orina y pesadez pélvica','Paso a paso, en el orden correcto, desde casa','Mes a mes · cancelas cuando quieras'],
-    vip:['Evaluación de tu diástasis, suelo pélvico y postura','Rutina y menú hechos para tu cuerpo y tu vida real','WhatsApp diario conmigo: si todos los días tienes una pregunta, todos los días tengo una respuesta','Chequeos mensuales: fotos, medidas y ajuste del plan','Comunidad e Hipopresivos incluidos · cancelas cuando quieras']
-  };
-  // Seitenvariante: 'vip' (Standard) oder 'core' (Comunidad im Fokus; auch für CORE + Hipopresivos)
-  function variantFor(tier){ return tier==='vip'?'vip':'core'; }
+  // ---- Seitenvarianten und Detail-Reiter (18.12.): core | premium | vip -------------------------------------------------
+  function variantFor(tier){ return tier==='standard'?'core':tier; }
   function applyVariant(v){
     if(document.body.getAttribute('data-variant')===v)return;
     document.body.setAttribute('data-variant',v); track('/vista-'+v,true);
   }
-  var quizCap={ standard:'Con lo que puedes invertir hoy, la Comunidad CORE es el mejor punto de partida: empiezas, y cuando quieras pasas al plan con Hipopresivos o al 1:1 dentro de Skool.',
-                premium:'Con lo que puedes invertir hoy, CORE + Hipopresivos es la opción más completa. Si más adelante quieres que te acompañe yo, pasas al 1:1 dentro de Skool.' };
-  var quiz=document.getElementById('quiz'), qBody=document.getElementById('quizBody'), qTitle=document.getElementById('quizTitle'), qKick=document.getElementById('quizKicker'), qDots=document.getElementById('quizDots');
+  var detSec=document.getElementById('detalles');
+  function showDet(tier, scroll){
+    if(!TIERS[tier])return;
+    applyVariant(variantFor(tier));
+    document.querySelectorAll('.det-tabs [data-det]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-det')===tier?'true':'false'); });
+    if(scroll&&detSec){ setTimeout(function(){ detSec.scrollIntoView({behavior:'smooth',block:'start'}); var h=detSec.querySelector('h2'); if(h){ h.setAttribute('tabindex','-1'); try{ h.focus({preventScroll:true}); }catch(e){} } },30); }
+  }
+  document.querySelectorAll('[data-det]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var k=b.getAttribute('data-det'), inTabs=!!b.closest('.det-tabs');
+      showDet(k, !inTabs); track('/ver-detalles',true); track('/ver-detalles-'+k,true);
+    });
+  });
+  // Kauf-Buttons in den Detailbereichen lösen den Button der Kachel aus (gleiche Zählung, gleicher Link)
+  document.querySelectorAll('[data-buy]').forEach(function(b){
+    b.addEventListener('click',function(){ var t=TIERS[b.getAttribute('data-buy')]; var x=t&&document.getElementById(t.btn); if(x)x.click(); });
+  });
+  // Kacheln am Handy wischbar: Punkte zeigen, welche Kachel in der Mitte steht
+  var tiersEl=document.getElementById('tiers'), tdots=document.getElementById('tdots');
+  function syncDots(){
+    if(!tiersEl||!tdots)return;
+    var cards=[].slice.call(tiersEl.querySelectorAll('.tier:not([hidden])')).sort(function(a,b){return a.offsetLeft-b.offsetLeft;});
+    var mid=tiersEl.scrollLeft+tiersEl.clientWidth/2, idx=0, best=1e9;
+    cards.forEach(function(c,i){ var d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid); if(d<best){best=d;idx=i;} });
+    tdots.querySelectorAll('i').forEach(function(d,i){ d.classList.toggle('on',i===idx); });
+  }
+  tiersEl&&tiersEl.addEventListener('scroll',function(){ window.requestAnimationFrame(syncDots); },{passive:true});
+
+  document.querySelectorAll('[data-jump]').forEach(function(b){ b.addEventListener('click',function(){ var el=document.getElementById(b.getAttribute('data-jump')); if(el&&tiersEl){ tiersEl.scrollTo({left:el.offsetLeft-tiersEl.offsetLeft-16,behavior:'smooth'}); } }); });
+  var share=document.getElementById('shareWa');
+  if(share){ share.href='https://wa.me/?text='+encodeURIComponent('Mira, este es el programa de Cami para recuperarme después del parto: https://momlifecamila.com/?de=compartir'); share.addEventListener('click',function(){ track('/clic-compartir'); }); }
+  // ---- Quiz als Karte unter den Kacheln (18.12., ersetzt das Pop-up vom 05.11.) -----------------------------------------
+  // Frage 1 = Bedarf (Bauch/Beckenboden → Hipopresivos), Frage 2 = Begleitung (allein → Comunidad, mit Cami → 1:1),
+  // Frage 3 = Budget (deckelt). Punkte je Antwort; Gleichstand → die Stufe aus Frage 1. Jede Antwort wird gezählt (/quiz-q1-a …).
+  var quizData={
+    q1:{ n:1, title:'¿Qué es lo que más quieres cambiar?', opts:[
+      {icon:'🎯', text:'Mi abdomen: diástasis, barriguita que no baja o escapes de orina', next:'q2', score:{premium:2}},
+      {icon:'✨', text:'Volver a moverme y tener energía, comiendo mejor y sin dietas extremas', next:'q2', score:{standard:2}},
+      {icon:'🤍', text:'Todo a la vez, y no sé por dónde empezar', next:'q2', score:{vip:1,premium:1}} ]},
+    q2:{ n:2, title:'¿Cómo quieres hacerlo?', opts:[
+      {text:'A mi ritmo, con rutinas claras y otras mamás en el mismo camino', next:'q3', score:{standard:1,premium:1}},
+      {text:'Con Cami a mi lado: un plan hecho para mí, que me corrija y me acompañe cada día', next:'q3', score:{vip:3}} ]},
+    q3:{ n:3, title:'Sé que es un esfuerzo. ¿Cuánto te queda cómodo invertir al mes?', opts:[
+      {text:'Hasta $30 USD', next:'res', cap:'standard'},
+      {text:'Hasta $50 USD', next:'res', cap:'premium'},
+      {text:'Más de $50, si es lo que necesito', next:'res', cap:null} ]}
+  };
+  var quizFacts={
+    standard:['Rutinas guiadas paso a paso: reconectar, rehabilitar, fortalecer','Rutinas para cuando solo tienes 10 minutos','Nutrición sencilla y clase en vivo cada miércoles','Mes a mes: cancelas cuando quieras'],
+    premium:['Todo lo de la Comunidad CORE','Curso completo de Hipopresivos: recoge el abdomen desde adentro','Pensado para diástasis, escapes de orina y pesadez','Mes a mes: cancelas cuando quieras'],
+    vip:['Evalúo tu diástasis, tu suelo pélvico y tu postura','Rutina y menú hechos para tu cuerpo y tu vida real','WhatsApp diario conmigo y chequeo cada mes','Comunidad e Hipopresivos incluidos · cancelas cuando quieras']
+  };
+  var quizWhy={ standard:'Por lo que me cuentas, necesitas un plan claro para volver a moverte, a tu ritmo y sin culpa. Eso es la Comunidad CORE.',
+                premium:'Por lo que me cuentas, lo tuyo es el abdomen y el suelo pélvico: con los Hipopresivos lo trabajamos desde adentro, paso a paso.',
+                vip:'Por lo que me cuentas, necesitas que alguien te mire y te corrija. Eso hago yo contigo, cada día por WhatsApp.' };
+  var quizCapAbd='Con lo que te queda cómodo hoy, empieza por la Comunidad CORE: ahí ya tienes las rutinas para reconectar y rehabilitar tu abdomen. Cuando quieras, sumas los Hipopresivos ($44) dentro de Skool.';
+  var quizCap={ standard:'Con lo que te queda cómodo hoy, la Comunidad CORE es el mejor punto de partida. Cuando quieras, pasas a Hipopresivos o al 1:1 dentro de Skool.',
+                premium:'Con lo que te queda cómodo hoy, CORE + Hipopresivos es lo más completo. Si más adelante quieres que te acompañe yo, pasas al 1:1 dentro de Skool.' };
+  var quizSec=document.getElementById('quizSec'), qBody=document.getElementById('quizBody'), qTitle=document.getElementById('quizTitle'), qKick=document.getElementById('quizKicker'), qDots=document.getElementById('quizDots');
   var qm=/[?&]quiz=([01])(&|$)/.exec(location.search), QZ=C.quiz||{};
-  var quizAvailable=!!(quiz&&typeof quiz.showModal==='function'&&(QZ.activo||(qm&&qm[1]==='1')));
-  var qState={step:'q1', score:{standard:0,premium:0,vip:0}, first:null, cap:null, hist:[]};   // hist = [{step, opt}] der gegebenen Antworten
+  var quizAvailable=!!(quizSec&&qBody&&(QZ.activo!==false||(qm&&qm[1]==='1'))&&!(qm&&qm[1]==='0'));
+  var qState;
   function qReset(){ qState={step:'q1', score:{standard:0,premium:0,vip:0}, first:null, cap:null, hist:[]}; }
-  function qRecalc(){ // Punkte, erste Antwort und Deckel aus den gegebenen Antworten neu rechnen
+  function qRecalc(){
     var sc={standard:0,premium:0,vip:0}, first=null, cap=null;
     qState.hist.forEach(function(h){ var o=quizData[h.step].opts[h.opt]; if(o.score){ for(var k in o.score){ sc[k]+=o.score[k]; if(h.step==='q1')first=k; } } if(o.cap!==undefined)cap=o.cap; });
     qState.score=sc; qState.first=first; qState.cap=cap;
   }
   function qResult(){
     var s=qState.score, best=qState.first||'standard', max=-1;
-    KEYS.forEach(function(k){ if(s[k]>max){max=s[k];best=k;} else if(s[k]===max&&k===qState.first){best=k;} });
+    ['vip','premium','standard'].forEach(function(k){ if(s[k]>max){max=s[k];best=k;} else if(s[k]===max&&k===qState.first){best=k;} });
     var capped=false;
     if(qState.cap==='standard'&&best!=='standard'){best='standard';capped=true;}
     if(qState.cap==='premium'&&best==='vip'){best='premium';capped=true;}
     return {tier:best, capped:capped};
   }
-  function qRender(){
+  var chk='<svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>';
+  function qRender(focus){
     var step=qState.step;
     if(step==='res'){
       var r=qResult(), t=TIERS[r.tier], p=price[r.tier];
       track('/quiz-'+r.tier,true);
-      qKick.textContent='Tu plan recomendado'; qKick.classList.remove('intro'); qTitle.textContent=t.name;
+      qKick.textContent='Mi recomendación para ti'; qKick.classList.remove('intro'); qTitle.textContent=t.name;
       qDots.querySelectorAll('i').forEach(function(d){d.classList.add('on');});
-      var chk='<svg viewBox="0 0 20 20" fill="none" stroke="#B8734B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-8"/></svg>';
       var bfq=(window.__bfQuizPrice&&window.__bfQuizPrice(r.tier))||null;
-      var priceLine=bfq?'<b>'+fmtUsd(p)+' USD / mes</b> <s>'+fmtUsd(bfq.antes)+'</s> · solo hasta el '+bfq.hasta+' · te quedas con ese precio mientras no canceles':fmtUsd(p)+' USD / mes · cancela cuando quieras';
-      qBody.innerHTML='<div class="qres"><p class="qprice">'+priceLine+'</p>'+
+      var priceLine=bfq?'<b>'+fmtUsd(p)+' USD / mes</b> <s>'+fmtUsd(bfq.antes)+'</s> · solo hasta el '+bfq.hasta:fmtUsd(p)+' USD / mes · o '+fmtUsd(p*10)+' al año';
+      var label={standard:'Empezar con CORE', premium:'Empezar con Hipopresivos', vip:'Empezar con Cami'}[r.tier];
+      qBody.innerHTML='<div class="qres">'+(r.capped?'':'<p class="qlead">'+quizWhy[r.tier]+'</p>')+'<p class="qprice">'+priceLine+'</p>'+
         '<ul class="qfacts">'+quizFacts[r.tier].map(function(f){return '<li>'+chk+'<span>'+f+'</span></li>';}).join('')+'</ul>'+
-        (r.capped?'<p class="qwhy">'+quizCap[r.tier]+'</p>':'')+
-        '<button class="btn btn-primary btn-lg" type="button" id="quizBuy">'+(r.tier==='vip'?'Empezar ahora con Cami':'Unirme ahora')+'</button>'+
-        '<button class="btn btn-ghost" type="button" id="quizMore">Ver más detalles</button>'+
-        '<p class="qnote">Es solo una recomendación: todos los planes se pagan en Skool, son mes a mes y puedes cambiar de plan cuando quieras.</p></div>';
-      // Kaufen: Quiz zu, Seite auf die passende Variante, dann der Kauf-Wegweiser (bzw. direkt Skool)
-      document.getElementById('quizBuy').addEventListener('click',function(){
-        quiz.close(); applyVariant(variantFor(r.tier)); recommend(r.tier,false);
-        var b=document.getElementById(t.btn);
-        if(!openGuide(r.tier, t.url, 'mes', '')){ track('/clic-skool-'+r.tier); if(t.url)location.href=t.url; }
-      });
-      // Mehr Details: Quiz zu, Seite in der passenden Variante von oben zeigen, Kachel vorsortiert
-      document.getElementById('quizMore').addEventListener('click',function(){
-        quiz.close(); applyVariant(variantFor(r.tier)); recommend(r.tier,false);
-        try{ window.scrollTo({top:0,behavior:'instant'}); }catch(e){ window.scrollTo(0,0); }
-      });
-      try{ document.getElementById('quizBuy').focus({preventScroll:true}); }catch(e){}
+        (r.capped?'<p class="qwhy">'+((r.tier==='standard'&&qState.first==='premium')?quizCapAbd:quizCap[r.tier])+'</p>':'')+
+        '<div class="qacts"><button class="btn btn-primary btn-lg" type="button" id="quizBuy">'+label+'</button>'+
+        '<button class="btn btn-ghost" type="button" id="quizMore">Ver detalles de este plan</button></div>'+
+        '<p class="qalt2">En Skool toca <b>'+(r.tier==='standard'?'Estándar':t.tab)+'</b> · mes a mes, cancelas cuando quieras. <button class="lnk" type="button" id="quizAgain">Volver a empezar</button></p></div>';
+      recommend(r.tier,false);
+      document.getElementById('quizBuy').addEventListener('click',function(){ var x=document.getElementById(t.btn); if(x)x.click(); });
+      document.getElementById('quizMore').addEventListener('click',function(){ showDet(r.tier,true); track('/ver-detalles',true); track('/ver-detalles-'+r.tier,true); });
+      document.getElementById('quizAgain').addEventListener('click',function(){ qReset(); qRender(true); });
+      if(focus){ try{ qTitle.focus({preventScroll:true}); }catch(e){} }
       return;
     }
     var q=quizData[step];
-    qKick.textContent=q.intro?q.intro:'Pregunta '+q.n+' de 3'; qKick.classList.toggle('intro',!!q.intro); qTitle.textContent=q.title;
-    qDots.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('on',i<q.n);});
+    qKick.textContent=q.n===1?'¿No sabes cuál elegir? Tres preguntas y te digo cuál es para ti.':'Pregunta '+q.n+' de 3'; qKick.classList.toggle('intro',q.n===1); qTitle.textContent=q.title;
+    qDots.querySelectorAll('i').forEach(function(d,i){d.classList.toggle('on',i<qState.hist.length);});
     var ul=document.createElement('ul'); ul.className='qopts';
     q.opts.forEach(function(o,idx){
       var li=document.createElement('li'), b=document.createElement('button'); b.type='button'; b.className='qopt';
       b.innerHTML='<span class="qi" aria-hidden="true">'+(o.icon||String.fromCharCode(65+idx))+'</span><span>'+o.text+'</span>';
       b.addEventListener('click',function(){
+        if(!qState.hist.length)track('/quiz-inicio',true);
+        track('/quiz-'+step+'-'+'abc'.charAt(idx),true);
         qState.hist.push({step:step, opt:idx}); qRecalc();
-        qState.step=o.next; qRender();
+        qState.step=o.next;
+        if(o.next==='q3'&&qResult().tier==='standard')qState.step='res';   // Budget-Frage ändert nichts mehr → direkt zum Ergebnis
+        qRender(true);
       });
       li.appendChild(b); ul.appendChild(li);
     });
     qBody.innerHTML=''; qBody.appendChild(ul);
     if(qState.hist.length){ var back=document.createElement('button'); back.type='button'; back.className='qback'; back.textContent='← Volver a la pregunta anterior';
-      back.addEventListener('click',function(){ var prev=qState.hist.pop(); qRecalc(); qState.step=prev.step; qRender(); });
+      back.addEventListener('click',function(){ var prev=qState.hist.pop(); qRecalc(); qState.step=prev.step; qRender(true); });
       qBody.appendChild(back); }
-    if(qState.hist.length){ try{ qTitle.focus({preventScroll:true}); }catch(e){} }
+    if(focus){ try{ qTitle.focus({preventScroll:true}); }catch(e){} }
   }
-  function goPrecios(){ var el=document.getElementById('precios'); if(el)el.scrollIntoView({behavior:'smooth',block:'start'}); }
   function recommend(tier, scroll){
     var t=TIERS[tier], tile=document.getElementById(t.id), tiers=document.getElementById('tiers'); if(!tile)return;
-    document.querySelectorAll('.tier.rec').forEach(function(e){ e.classList.remove('rec'); var b=e.querySelector('.badge.rec-badge'); if(b)b.remove(); });
+    document.querySelectorAll('.tier.rec').forEach(function(e){ e.classList.remove('rec'); var b=e.querySelector('.badge.rec-badge'); if(b){ if(b.dataset.orig){b.textContent=b.dataset.orig;b.classList.remove('rec-badge');} else b.remove(); } });
     tile.classList.add('rec'); tiers.classList.add('has-rec');
-    var bd=tile.querySelector('.badge'); if(bd){ bd.classList.add('rec-badge'); bd.textContent='Recomendado para ti'; }
+    var bd=tile.querySelector('.badge');
+    if(bd){ if(!bd.dataset.orig)bd.dataset.orig=bd.textContent; bd.classList.add('rec-badge'); bd.textContent='Recomendado para ti'; }
     else { bd=document.createElement('span'); bd.className='badge rec-badge'; bd.textContent='Recomendado para ti'; tile.insertBefore(bd,tile.firstChild); }
-    ['heroCta'].forEach(function(id){ var a=document.getElementById(id); if(a)a.href='#'+t.id; });
     var navCta=document.querySelector('.nav a.btn'); if(navCta)navCta.href='#'+t.id;
-    if(scroll!==false)setTimeout(function(){ tile.scrollIntoView({behavior:'smooth',block:'start'}); },80);
+    try{ tiers.scrollLeft=0; }catch(e){} syncDots();
+    if(scroll!==false)setTimeout(function(){ document.getElementById('precios').scrollIntoView({behavior:'smooth',block:'start'}); },80);
   }
-  function openQuiz(auto){
-    if(!quizAvailable)return false;
-    qReset(); qRender();
-    try{ quiz.showModal(); }catch(e){ return false; }
-    try{ qTitle.focus({preventScroll:true}); }catch(e){}
-    track('/quiz-inicio',true);
-    if(auto){ try{ sessionStorage.setItem('cami_quiz','1'); }catch(e){} }
-    return true;
-  }
-  // Direktlink auf eine Variante, z. B. aus ManyChat: ?plan=core | premium | vip (zeigt die Seite ohne Quiz in der passenden Fassung)
+  if(quizAvailable){ quizSec.hidden=false; qReset(); qRender(false); }
+  // Direktlink, z. B. aus ManyChat: ?plan=core | premium | vip → passende Kachel markiert und Details auf diesem Plan
   var pm=/[?&]plan=(core|standard|premium|vip)(&|$)/.exec(location.search);
-  if(pm){ var pt=pm[1]==='core'?'standard':pm[1]; applyVariant(variantFor(pt)); recommend(pt,false); }
-  if(quizAvailable){
-    var qb=document.getElementById('quizBtn'); if(qb){ qb.hidden=false; qb.addEventListener('click',function(){ openQuiz(false); }); }
-    document.getElementById('quizSkip').addEventListener('click',function(){ track('/quiz-saltar',true); quiz.close(); });
-    var qbfA=document.getElementById('quizBf'); qbfA&&qbfA.addEventListener('click',function(){ track('/clic-bf',true); quiz.close(); });
-    quiz.addEventListener('click',function(e){ if(e.target===quiz)quiz.close(); });
-    var seenQuiz=false; try{ seenQuiz=sessionStorage.getItem('cami_quiz')==='1'; }catch(e){}
-    var force=qm&&qm[1]==='1';
-    if(force||(!seenQuiz&&!pm&&!(qm&&qm[1]==='0'))){ setTimeout(function(){ openQuiz(true); }, QZ.retrasoMs||600); }
-  }
+  if(pm){ var pt=pm[1]==='core'?'standard':pm[1]; showDet(pt,false); recommend(pt,false); }
 
   // Cupos (1:1-Plätze) und Warteliste – nur, wenn cuposTotal > 0
   var cl=document.getElementById('cuposLine'), hc=document.getElementById('heroCupos');

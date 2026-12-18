@@ -13,6 +13,32 @@ Dateien:
 | `artifact/` | Nur für die Vorschau als Claude-Artefakt; wird von `build_artifact.py` erzeugt. Nicht von Hand bearbeiten, nicht deployen. |
 | `calls-synthese.md` | Auswertung der fünf Verkaufscalls (Copy-Grundlage). |
 
+## Seitenaufbau seit 18.12.2026: Kaufkacheln oben, Quiz darunter, Details per Reiter (geht allem Älteren vor)
+
+Grund (Auswertung 01.–17.12.): nur 33 % sahen die Preise (Kacheln lagen nach ~15 Handy-Bildschirmen), das Pop-up-Quiz
+verdeckte den ersten Bildschirm (35 % „Saltar“, 87 % Ergebnis CORE), der Kauf-Wegweiser verlor die Hälfte (33 → 17).
+Idee und Freigabe: Hausi 18.12.
+
+1. **Hero kompakt** (Frage, Überschrift, ein Satz, +1200 mamás / 7 años; Foto nur am Rechner).
+2. **Drei Kaufkacheln direkt darunter** (`#precios`): Comunidad CORE 29 („La más elegida“) · CORE + Hipopresivos 44 ·
+   Programa 1:1 129, je Monatspreis + „o … al año“, 3–4 Nutzenpunkte, Button direkt nach Skool (`guiaCompra:false`) und
+   darunter eine Zeile, welche Pestaña in Skool anzutippen ist (Standard / Premium / VIP). Am Handy wischbar (Scroll-Snap,
+   Punkte darunter). Monat/Jahr wählt die Kundin in Skool. AGB-/Datenschutz-Zeile unter den Kacheln.
+3. **Quiz als Karte darunter** (`#quizSec`, kein Pop-up mehr): Frage 1 Bedarf (Bauch/Beckenboden → Hipopresivos, Bewegung/
+   Energie → CORE, „todo a la vez“ → 1:1/Hipopresivos), Frage 2 Begleitung (allein → CORE/Hipopresivos, mit Cami → 1:1),
+   Frage 3 Budget (deckelt: bis 30 → CORE, bis 50 → höchstens Hipopresivos). Ergebnis: Plan, Preis, 4 Punkte, „Empezar con …“
+   (= Klick auf den Kachel-Button), „Ver detalles de este plan“, „Volver a empezar“; die Kachel oben wird markiert und
+   rückt nach vorn. `quiz.activo:false` blendet den Bereich aus; `?quiz=0` ebenso.
+4. **„Ver detalles“** (an jeder Kachel und im Quiz) schaltet die Seite auf den Plan um (`body[data-variant]` = `core` |
+   `premium` | `vip`, Elemente mit `data-only="…"`, Liste erlaubt) und springt zum Bereich `#detalles` mit drei Reitern;
+   darunter der Block „Qué incluye …“ des gewählten Plans (CORE, CORE + Hipopresivos – neu – oder 1:1) mit eigenem
+   Kauf-Button (`data-buy`). Standard beim Laden: CORE.
+5. Danach unverändert: „Esto es para ti si…“, Methode, Resultados, Sobre Cami, FAQ, Schluss.
+
+Direktlinks: `?plan=core|premium|vip` markiert die Kachel und stellt die Details auf diesen Plan (für ManyChat-Antworten,
+z. B. `momlifecamila.com/?plan=core&de=dm`). Wegweiser-Dialog bleibt im Code (Schalter `guiaCompra:true`).
+Black Friday: `bf.activo` steht auf `false` (Aktion vorbei); die Mechanik ist unverändert.
+
 ## Angebot seit 05.11.2026 (neues Modell – geht allem Älteren in dieser Datei vor)
 
 Alles monatlich kündbar, Jahrespreis = 10 Monatspreise (Skool-Modell „Niveles“, Details: Projektdokument
@@ -287,15 +313,17 @@ Besuche aus Deutschland (DE) sind fast sicher eigene Tests (Zielgruppe ist spani
 |---|---|
 | `/entrada-<quelle>` | Einstieg über einen Link mit `?de=<quelle>` – z. B. Bio `momlifecamila.com/?de=ig`, Story `?de=story`, WhatsApp `?de=wa`. Der Parameter verschwindet sofort aus der Adresszeile. |
 | `/ver-video` | Video gestartet (Play auf dem Poster) |
-| `/ver-precios` | Preis-Kacheln gesehen (20 % im Bild) |
-| `/ver-detalles` | ein „Ver detalles“ aufgeklappt |
-| `/ver-guia` | Kauf-Wegweiser geöffnet |
+| `/ver-precios` | Preis-Kacheln gesehen (20 % im Bild; seit 18.12. stehen sie oben, Wert also fast = Besuche) |
+| `/ver-detalles`, `/ver-detalles-standard\|premium\|vip` | „Ver detalles“ (Kachel, Quiz oder Reiter) – gesamt und je Plan (seit 18.12.) |
+| `/ver-quiz` | Quiz-Karte gesehen (40 % im Bild, seit 18.12.) |
+| `/ver-guia` | Kauf-Wegweiser geöffnet (seit 18.12. aus, `guiaCompra:false`) |
 | `/ver-final` | Schlussblock (Abschieds-Text/WhatsApp) gesehen |
 | `/tiempo-30s`, `/tiempo-2min` | 30 s bzw. 2 min sichtbar auf der Seite (Hintergrund-Tab zählt nicht) |
 | `/clic-skool-vip`, `/clic-skool-vip-anual`, `/clic-skool-premium`, `/clic-skool-standard`, `/clic-skool-cita` | Absprung nach Skool (aus Wegweiser oder direkt); bis 05.11. hieß die zweite Variante `/clic-skool-vip-2cuotas` |
 | `/clic-whatsapp` | WhatsApp-Buttons (Schluss + unter den Kacheln) |
 | `/clic-bf` | Klick auf die Aktionsleiste |
 | `/quiz-inicio`, `/quiz-vip`, `/quiz-premium`, `/quiz-standard`, `/quiz-saltar` | Quiz geöffnet / Ergebnis / übersprungen |
+| seit 18.12.: `/quiz-inicio` = erste Antwort gegeben (vorher: Pop-up geöffnet); `/quiz-q1-a\|b\|c`, `/quiz-q2-…`, `/quiz-q3-…` | jede Antwort einzeln; `/quiz-saltar` entfällt; `/vista-core\|premium\|vip` = Detailvariante |
 
 Technik: Der Beacon zählt mit `spa:true` jede URL-Änderung (in Chrome/Android/Safari ≥ 26 über das `navigate`-Event, in
 älteren Browsern über einen `pushState`-Wrapper plus `popstate`; er zählt nur, wenn sich Pfad+Query gegenüber der zuletzt
