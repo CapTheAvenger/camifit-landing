@@ -12386,16 +12386,16 @@
      "visits": 1
     }
    },
-   "fetched_at": "2026-12-20T03:33:10Z",
+   "fetched_at": "2026-12-21T03:34:49Z",
    "partial": false
   },
   "2026-12-20": {
-   "visits": 5,
-   "pageviews": 30,
+   "visits": 21,
+   "pageviews": 75,
    "paths": {
     "/": {
-     "pv": 7,
-     "visits": 5
+     "pv": 30,
+     "visits": 21
     },
     "/clic-skool-standard": {
      "pv": 1,
@@ -12406,11 +12406,11 @@
      "visits": 0
     },
     "/tiempo-30s": {
-     "pv": 3,
+     "pv": 7,
      "visits": 0
     },
     "/ver-precios": {
-     "pv": 5,
+     "pv": 18,
      "visits": 0
     },
     "/vista-vip": {
@@ -12438,21 +12438,49 @@
      "visits": 0
     },
     "/ver-quiz": {
-     "pv": 5,
+     "pv": 10,
      "visits": 0
     }
    },
    "countries": {
+    "CO": {
+     "pv": 14,
+     "visits": 4
+    },
     "ES": {
-     "pv": 9,
-     "visits": 1
+     "pv": 13,
+     "visits": 3
     },
     "PE": {
-     "pv": 4,
+     "pv": 9,
+     "visits": 3
+    },
+    "AR": {
+     "pv": 3,
+     "visits": 2
+    },
+    "VE": {
+     "pv": 2,
+     "visits": 1
+    },
+    "IT": {
+     "pv": 1,
+     "visits": 1
+    },
+    "EC": {
+     "pv": 1,
+     "visits": 1
+    },
+    "GT": {
+     "pv": 2,
      "visits": 1
     },
     "SA": {
      "pv": 1,
+     "visits": 1
+    },
+    "CL": {
+     "pv": 10,
      "visits": 1
     },
     "HN": {
@@ -12463,7 +12491,15 @@
      "pv": 6,
      "visits": 1
     },
+    "NI": {
+     "pv": 1,
+     "visits": 1
+    },
     "PY": {
+     "pv": 2,
+     "visits": 0
+    },
+    "DE": {
      "pv": 2,
      "visits": 0
     },
@@ -12474,45 +12510,231 @@
    },
    "referers": {
     "www.tiktok.com": {
-     "pv": 5,
-     "visits": 5
+     "pv": 21,
+     "visits": 21
     },
     "momlifecamila.com": {
-     "pv": 25,
+     "pv": 54,
      "visits": 0
     }
    },
    "devices": {
     "mobile": {
-     "pv": 30,
-     "visits": 5
+     "pv": 75,
+     "visits": 21
     }
    },
    "browsers": {
     "ChromeMobileWebview": {
-     "pv": 24,
-     "visits": 4
+     "pv": 43,
+     "visits": 14
     },
     "Unknown": {
-     "pv": 6,
-     "visits": 1
+     "pv": 30,
+     "visits": 7
+    },
+    "MobileSafariWebview": {
+     "pv": 2,
+     "visits": 0
     }
    },
    "hours": {
+    "2026-12-20T22:00:00Z": {
+     "pv": 5,
+     "visits": 1
+    },
+    "2026-12-20T12:00:00Z": {
+     "pv": 3,
+     "visits": 0
+    },
+    "2026-12-20T21:00:00Z": {
+     "pv": 4,
+     "visits": 2
+    },
+    "2026-12-20T08:00:00Z": {
+     "pv": 1,
+     "visits": 1
+    },
+    "2026-12-20T17:00:00Z": {
+     "pv": 3,
+     "visits": 2
+    },
+    "2026-12-20T16:00:00Z": {
+     "pv": 5,
+     "visits": 0
+    },
     "2026-12-19T23:00:00Z": {
      "pv": 15,
      "visits": 2
     },
+    "2026-12-20T20:00:00Z": {
+     "pv": 2,
+     "visits": 2
+    },
+    "2026-12-20T19:00:00Z": {
+     "pv": 9,
+     "visits": 4
+    },
+    "2026-12-20T10:00:00Z": {
+     "pv": 3,
+     "visits": 1
+    },
+    "2026-12-20T18:00:00Z": {
+     "pv": 5,
+     "visits": 0
+    },
+    "2026-12-20T09:00:00Z": {
+     "pv": 2,
+     "visits": 1
+    },
     "2026-12-20T00:00:00Z": {
      "pv": 5,
      "visits": 1
+    },
+    "2026-12-20T06:00:00Z": {
+     "pv": 3,
+     "visits": 2
     },
     "2026-12-20T01:00:00Z": {
      "pv": 10,
      "visits": 2
     }
    },
-   "fetched_at": "2026-12-20T03:33:10Z",
+   "fetched_at": "2026-12-21T03:34:49Z",
+   "partial": false
+  },
+  "2026-12-21": {
+   "visits": 8,
+   "pageviews": 28,
+   "paths": {
+    "/": {
+     "pv": 11,
+     "visits": 8
+    },
+    "/tiempo-30s": {
+     "pv": 3,
+     "visits": 0
+    },
+    "/ver-precios": {
+     "pv": 3,
+     "visits": 0
+    },
+    "/quiz-q1-a": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/ver-detalles-standard": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-q2-b": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-inicio": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-standard": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/ver-detalles": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-desde-arriba": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-q3-a": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/ver-quiz": {
+     "pv": 3,
+     "visits": 0
+    }
+   },
+   "countries": {
+    "PE": {
+     "pv": 4,
+     "visits": 2
+    },
+    "CA": {
+     "pv": 1,
+     "visits": 1
+    },
+    "EC": {
+     "pv": 1,
+     "visits": 1
+    },
+    "CL": {
+     "pv": 5,
+     "visits": 1
+    },
+    "MX": {
+     "pv": 3,
+     "visits": 1
+    },
+    "CO": {
+     "pv": 11,
+     "visits": 1
+    },
+    "AR": {
+     "pv": 3,
+     "visits": 1
+    }
+   },
+   "referers": {
+    "www.tiktok.com": {
+     "pv": 8,
+     "visits": 8
+    },
+    "momlifecamila.com": {
+     "pv": 20,
+     "visits": 0
+    }
+   },
+   "devices": {
+    "mobile": {
+     "pv": 28,
+     "visits": 8
+    }
+   },
+   "browsers": {
+    "ChromeMobileWebview": {
+     "pv": 22,
+     "visits": 6
+    },
+    "Unknown": {
+     "pv": 6,
+     "visits": 2
+    }
+   },
+   "hours": {
+    "2026-12-21T00:00:00Z": {
+     "pv": 1,
+     "visits": 1
+    },
+    "2026-12-21T02:00:00Z": {
+     "pv": 5,
+     "visits": 1
+    },
+    "2026-12-21T03:00:00Z": {
+     "pv": 13,
+     "visits": 3
+    },
+    "2026-12-21T01:00:00Z": {
+     "pv": 5,
+     "visits": 1
+    },
+    "2026-12-20T23:00:00Z": {
+     "pv": 4,
+     "visits": 2
+    }
+   },
+   "fetched_at": "2026-12-21T03:34:49Z",
    "partial": true
   }
  },
@@ -12568,7 +12790,8 @@
   "2026-12-17": 109,
   "2026-12-18": 109,
   "2026-12-19": 109,
-  "2026-12-20": 109
+  "2026-12-20": 109,
+  "2026-12-21": 109
  },
- "generated_at": "2026-12-20T03:33:10Z"
+ "generated_at": "2026-12-21T03:34:49Z"
 }
