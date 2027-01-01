@@ -15056,41 +15056,89 @@
      "visits": 0
     }
    },
-   "fetched_at": "2026-12-31T03:34:15Z",
+   "fetched_at": "2027-01-01T03:35:31Z",
    "partial": false
   },
   "2026-12-31": {
-   "visits": 7,
-   "pageviews": 32,
+   "visits": 17,
+   "pageviews": 82,
    "paths": {
     "/": {
-     "pv": 14,
-     "visits": 7
+     "pv": 32,
+     "visits": 17
+    },
+    "/clic-skool-standard": {
+     "pv": 1,
+     "visits": 0
     },
     "/clic-skool-premium": {
      "pv": 2,
      "visits": 0
     },
     "/tiempo-30s": {
-     "pv": 5,
-     "visits": 0
-    },
-    "/ver-precios": {
      "pv": 9,
      "visits": 0
     },
-    "/ver-quiz": {
+    "/ver-precios": {
+     "pv": 20,
+     "visits": 0
+    },
+    "/quiz-q1-a": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/ver-detalles-standard": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-q2-b": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-inicio": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-standard": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/ver-final": {
      "pv": 2,
+     "visits": 0
+    },
+    "/ver-detalles": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-desde-arriba": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/quiz-q3-a": {
+     "pv": 1,
+     "visits": 0
+    },
+    "/ver-quiz": {
+     "pv": 8,
      "visits": 0
     }
    },
    "countries": {
+    "CO": {
+     "pv": 39,
+     "visits": 7
+    },
     "SA": {
      "pv": 3,
      "visits": 2
     },
-    "CO": {
-     "pv": 7,
+    "MX": {
+     "pv": 14,
+     "visits": 2
+    },
+    "AR": {
+     "pv": 4,
      "visits": 2
     },
     "VE": {
@@ -15101,6 +15149,10 @@
      "pv": 3,
      "visits": 1
     },
+    "US": {
+     "pv": 7,
+     "visits": 1
+    },
     "CR": {
      "pv": 2,
      "visits": 1
@@ -15109,64 +15161,128 @@
      "pv": 2,
      "visits": 0
     },
-    "PE": {
-     "pv": 2,
+    "EC": {
+     "pv": 3,
      "visits": 0
     },
-    "MX": {
-     "pv": 10,
+    "PE": {
+     "pv": 2,
      "visits": 0
     }
    },
    "referers": {
     "www.tiktok.com": {
-     "pv": 7,
-     "visits": 7
+     "pv": 15,
+     "visits": 15
+    },
+    "(direkt)": {
+     "pv": 2,
+     "visits": 2
     },
     "momlifecamila.com": {
-     "pv": 25,
+     "pv": 65,
      "visits": 0
     }
    },
    "devices": {
     "mobile": {
-     "pv": 32,
-     "visits": 7
+     "pv": 78,
+     "visits": 17
+    },
+    "desktop": {
+     "pv": 4,
+     "visits": 0
     }
    },
    "browsers": {
     "Unknown": {
-     "pv": 28,
-     "visits": 5
+     "pv": 36,
+     "visits": 8
     },
     "ChromeMobileWebview": {
-     "pv": 4,
+     "pv": 36,
+     "visits": 7
+    },
+    "ChromeMobile": {
+     "pv": 6,
      "visits": 2
+    },
+    "Chrome": {
+     "pv": 4,
+     "visits": 0
     }
    },
    "hours": {
+    "2026-12-31T14:00:00Z": {
+     "pv": 1,
+     "visits": 1
+    },
     "2026-12-30T23:00:00Z": {
      "pv": 6,
+     "visits": 2
+    },
+    "2026-12-31T05:00:00Z": {
+     "pv": 12,
      "visits": 2
     },
     "2026-12-31T01:00:00Z": {
      "pv": 3,
      "visits": 0
     },
+    "2026-12-31T17:00:00Z": {
+     "pv": 7,
+     "visits": 1
+    },
     "2026-12-31T00:00:00Z": {
      "pv": 2,
      "visits": 2
+    },
+    "2026-12-31T18:00:00Z": {
+     "pv": 1,
+     "visits": 1
+    },
+    "2026-12-31T21:00:00Z": {
+     "pv": 11,
+     "visits": 1
+    },
+    "2026-12-31T04:00:00Z": {
+     "pv": 1,
+     "visits": 1
     },
     "2026-12-31T03:00:00Z": {
      "pv": 9,
      "visits": 2
     },
+    "2026-12-31T12:00:00Z": {
+     "pv": 5,
+     "visits": 0
+    },
+    "2026-12-31T19:00:00Z": {
+     "pv": 10,
+     "visits": 3
+    },
     "2026-12-31T02:00:00Z": {
      "pv": 12,
      "visits": 1
+    },
+    "2026-12-31T20:00:00Z": {
+     "pv": 2,
+     "visits": 0
     }
    },
-   "fetched_at": "2026-12-31T03:34:15Z",
+   "fetched_at": "2027-01-01T03:35:31Z",
+   "partial": false
+  },
+  "2027-01-01": {
+   "visits": 0,
+   "pageviews": 0,
+   "paths": {},
+   "countries": {},
+   "referers": {},
+   "devices": {},
+   "browsers": {},
+   "hours": {},
+   "fetched_at": "2027-01-01T03:35:31Z",
    "partial": true
   }
  },
@@ -15233,7 +15349,8 @@
   "2026-12-28": 106,
   "2026-12-29": 107,
   "2026-12-30": 106,
-  "2026-12-31": 91
+  "2026-12-31": 91,
+  "2027-01-01": 91
  },
- "generated_at": "2026-12-31T03:34:15Z"
+ "generated_at": "2027-01-01T03:35:31Z"
 }
